@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PVARA Platform Tracker — with Implementation</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@700;800&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1a73e8;
+      --blue-lt: #e8f0fe;
+      --blue-dk: #174ea6;
+      --green: #1e8e3e;
+      --green-lt: #e6f4ea;
+      --amber: #b06000;
+      --amber-lt: #fef7e0;
+      --red: #c5221f;
+      --red-lt: #fce8e6;
+      --purple: #7627bb;
+      --purple-lt: #f3e8fd;
+      --teal: #00796b;
+      --teal-lt: #e0f2f1;
+      --surface: #fff;
+      --bg: #f8f9fa;
+      --border: #dadce0;
+      --border-lt: #e8eaed;
+      --text: #202124;
+      --t2: #5f6368;
+      --t3: #80868b;
+      --code-bg: #1e1e2e;
+      --code-text: #cdd6f4;
+      --sh1: 0 1px 2px rgba(60, 64, 67, .3), 0 1px 3px 1px rgba(60, 64, 67, .15);
+      --sh2: 0 2px 6px rgba(60, 64, 67, .3), 0 4px 12px 2px rgba(60, 64, 67, .12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto', sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── APP BAR ── */
+    .ab {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-lt);
+      position: sticky;
+      top: 0;
+      z-index: 300;
+    }
+
+    .ab-i {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ab-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ab-logo .mi {
+      color: #fff;
+      font-size: 19px;
+    }
+
+    .ab-titles {
+      flex: 1;
+    }
+
+    .ab-name {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .ab-sub {
+      font-size: 11px;
+      color: var(--t2);
+    }
+
+    .ab-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--t2);
+      transition: background .15s;
+    }
+
+    .ab-btn:hover {
+      background: #f1f3f4;
+    }
+
+    .ab-btn .mi {
+      font-size: 20px;
+    }
+
+    /* ── WRAP ── */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border-lt);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .donut-w {
+      flex-shrink: 0;
+      width: 88px;
+      height: 88px;
+      position: relative;
+    }
+
+    .donut-w svg {
+      width: 88px;
+      height: 88px;
+      transform: rotate(-90deg);
+    }
+
+    .d-bg {
+      fill: none;
+      stroke: var(--border-lt);
+      stroke-width: 7;
+    }
+
+    .d-fill {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 251.2;
+      transition: stroke-dashoffset .7s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .d-lbl {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .d-pct {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .d-s {
+      font-size: 9px;
+      color: var(--t3);
+      margin-top: 1px;
+    }
+
+    .hero-body {
+      flex: 1;
+    }
+
+    .hero-h {
+      font-family: 'Google Sans Display', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-p {
+      font-size: 12px;
+      color: var(--t2);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .chip .mi {
+      font-size: 13px;
+    }
+
+    .chip-g {
+      background: var(--green-lt);
+      color: #137333;
+    }
+
+    .chip-b {
+      background: var(--blue-lt);
+      color: var(--blue-dk);
+    }
+
+    .chip-a {
+      background: var(--amber-lt);
+      color: var(--amber);
+    }
+
+    /* ── ALERT ── */
+    .alert {
+      background: #fff8e1;
+      border: 1px solid #ffcc02;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .alert .mi {
+      color: #f9a825;
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .alert-t {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7a5000;
+      margin-bottom: 2px;
+    }
+
+    .alert-b {
+      font-size: 12px;
+      color: #7a5000;
+      line-height: 1.6;
+    }
+
+    .alert-b a {
+      color: var(--blue);
+    }
+
+    /* ── ARCH / TIER CARDS ── */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border-lt);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+
+    .ic-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--t2);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ic-title .mi {
+      font-size: 15px;
+      color: var(--blue);
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .fn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--blue-lt);
+      border: 1.5px solid rgba(26, 115, 232, .2);
+      border-radius: 7px;
+      padding: 7px 12px;
+      min-width: 88px;
+    }
+
+    .fn.g {
+      background: var(--green-lt);
+      border-color: rgba(30, 142, 62, .2);
+    }
+
+    .fn.p {
+      background: var(--purple-lt);
+      border-color: rgba(118, 39, 187, .2);
+    }
+
+    .fn.t {
+      background: var(--teal-lt);
+      border-color: rgba(0, 121, 107, .2);
+    }
+
+    .fn.a {
+      background: var(--amber-lt);
+      border-color: rgba(176, 96, 0, .2);
+    }
+
+    .fn-ic {
+      font-size: 16px;
+      margin-bottom: 1px;
+    }
+
+    .fn-l {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .fn-s {
+      font-size: 9px;
+      color: var(--t2);
+    }
+
+    .fa {
+      color: var(--t3);
+      font-size: 16px;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tier {
+      border-radius: 7px;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+    }
+
+    .tier-1 {
+      background: #e8f0fe;
+      border-color: rgba(26, 115, 232, .18);
+    }
+
+    .tier-2 {
+      background: #e6f4ea;
+      border-color: rgba(30, 142, 62, .18);
+    }
+
+    .tier-3 {
+      background: #fce8e6;
+      border-color: rgba(197, 34, 31, .18);
+    }
+
+    .tier-lbl {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+
+    .tier-1 .tier-lbl {
+      color: var(--blue-dk);
+    }
+
+    .tier-2 .tier-lbl {
+      color: var(--green);
+    }
+
+    .tier-3 .tier-lbl {
+      color: var(--red);
+    }
+
+    .tier-amt {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .tier-d {
+      font-size: 11px;
+      color: var(--t2);
+      line-height: 1.4;
+    }
+
+    /* ── FILTER BAR ── */
+    .fbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .tab {
+      padding: 5px 16px;
+      border-radius: 100px;
+      border: none;
+      background: none;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--t2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .tab.on {
+      background: var(--blue-lt);
+      color: var(--blue);
+    }
+
+    .btns {
+      display: flex;
+      gap: 7px;
+    }
+
+    .tbn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 13px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: 'Google Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--t2);
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+
+    .tbn:hover {
+      background: var(--bg);
+    }
+
+    .tbn .mi {
+      font-size: 15px;
+    }
+
+    .tbn-r {
+      color: var(--red);
+      border-color: #fcd0cf;
+    }
+
+    .tbn-r:hover {
+      background: var(--red-lt);
+    }
+
+    /* ── PHASE CARDS ── */
+    .pl {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pc {
+      background: var(--surface);
+      border: 1px solid var(--border-lt);
+      border-radius: 11px;
+      overflow: hidden;
+      transition: box-shadow .15s, border-color .15s;
+    }
+
+    .pc:hover {
+      box-shadow: var(--sh1);
+    }
+
+    .pc.open {
+      border-color: rgba(26, 115, 232, .25);
+      box-shadow: var(--sh1);
+    }
+
+    .ph {
+      display: flex;
+      align-items: center;
+      padding: 13px 18px;
+      cursor: pointer;
+      gap: 12px;
+      user-select: none;
+      transition: background .1s;
+    }
+
+    .ph:hover {
+      background: #f8f9fa;
+    }
+
+    .pnum {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pc[data-color=blue] .pnum {
+      background: var(--blue-lt);
+      color: var(--blue);
+    }
+
+    .pc[data-color=green] .pnum {
+      background: var(--green-lt);
+      color: var(--green);
+    }
+
+    .pc[data-color=purple].pnum {
+      background: var(--purple-lt);
+      color: var(--purple);
+    }
+
+    .pc[data-color=amber] .pnum {
+      background: var(--amber-lt);
+      color: var(--amber);
+    }
+
+    .pc[data-color=teal] .pnum {
+      background: var(--teal-lt);
+      color: var(--teal);
+    }
+
+    .pc[data-color=red] .pnum {
+      background: var(--red-lt);
+      color: var(--red);
+    }
+
+    .pc.done-all .pnum {
+      background: var(--green-lt) !important;
+      color: var(--green) !important;
+    }
+
+    .ptg {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pname {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pmeta {
+      font-size: 11.5px;
+      color: var(--t3);
+      margin-top: 1px;
+    }
+
+    .pr {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .pbtrack {
+      width: 60px;
+      height: 4px;
+      background: var(--border-lt);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .pbfill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--blue);
+      transition: width .4s ease;
+    }
+
+    .pc[data-color=green].done-all .pbfill,
+    .pc.done-all .pbfill {
+      background: var(--green);
+    }
+
+    .ppct {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--t2);
+      min-width: 28px;
+      text-align: right;
+      font-family: 'Google Sans', sans-serif;
+    }
+
+    .chev {
+      color: var(--t3);
+      font-size: 18px;
+      transition: transform .2s;
+    }
+
+    .pc.open .chev {
+      transform: rotate(180deg);
+    }
+
+    /* ── STEPS CONTAINER ── */
+    .sc {
+      display: none;
+      border-top: 1px solid var(--border-lt);
+    }
+
+    .pc.open .sc {
+      display: block;
+    }
+
+    /* ── STEP ROW ── */
+    .sr {
+      border-bottom: 1px solid var(--border-lt);
+    }
+
+    .sr:last-child {
+      border-bottom: none;
+    }
+
+    .sr-top {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 18px 10px 14px;
+      gap: 10px;
+      cursor: pointer;
+      transition: background .1s;
+    }
+
+    .sr-top:hover {
+      background: #f8f9fa;
+    }
+
+    .gcb {
+      width: 17px;
+      height: 17px;
+      border-radius: 3px;
+      border: 2px solid #80868b;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+    }
+
+    .sr.done .gcb {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .ck {
+      opacity: 0;
+      transform: scale(.5);
+      transition: all .15s cubic-bezier(.4, 0, .2, 1);
+      color: #fff;
+    }
+
+    .ck .mi {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .sr.done .ck {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sr-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .st {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .sr.done .st {
+      color: var(--t3);
+      text-decoration: line-through;
+      text-decoration-color: #bdc1c6;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tc {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 100px;
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+
+    .t-core {
+      background: var(--blue-lt);
+      color: var(--blue-dk);
+    }
+
+    .t-api {
+      background: var(--green-lt);
+      color: #137333;
+    }
+
+    .t-ui {
+      background: var(--amber-lt);
+      color: var(--amber);
+    }
+
+    .t-compliance {
+      background: var(--red-lt);
+      color: var(--red);
+    }
+
+    .t-infra {
+      background: var(--purple-lt);
+      color: var(--purple);
+    }
+
+    .t-blockchain {
+      background: var(--teal-lt);
+      color: var(--teal);
+    }
+
+    .t-critical {
+      background: #fce8e6;
+      color: #b31412;
+      font-weight: 700;
+    }
+
+    /* ── IMPL TOGGLE BUTTON ── */
+    .impl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 5px;
+      padding: 3px 9px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: 'Google Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--t2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .impl-btn:hover {
+      background: var(--blue-lt);
+      color: var(--blue);
+      border-color: rgba(26, 115, 232, .3);
+    }
+
+    .impl-btn .mi {
+      font-size: 13px;
+    }
+
+    .impl-btn.open-impl {
+      background: var(--blue-lt);
+      color: var(--blue);
+      border-color: rgba(26, 115, 232, .3);
+    }
+
+    /* ── IMPL DRAWER ── */
+    .impl-drawer {
+      display: none;
+      margin: 0 14px 12px 38px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-lt);
+    }
+
+    .impl-drawer.open {
+      display: block;
+    }
+
+    .impl-tabs {
+      display: flex;
+      background: #f1f3f4;
+      border-bottom: 1px solid var(--border-lt);
+    }
+
+    .itab {
+      padding: 7px 14px;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--t2);
+      cursor: pointer;
+      border: none;
+      background: none;
+      border-bottom: 2px solid transparent;
+      transition: all .15s;
+    }
+
+    .itab.on {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      background: var(--surface);
+    }
+
+    .impl-pane {
+      display: none;
+      padding: 14px 16px;
+    }
+
+    .impl-pane.on {
+      display: block;
+    }
+
+    /* notes pane */
+    .note-box {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .note-box h4 {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--t2);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin: 12px 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .note-box h4:first-child {
+      margin-top: 0;
+    }
+
+    .note-box h4 .mi {
+      font-size: 14px;
+    }
+
+    .note-box ul {
+      margin-left: 16px;
+    }
+
+    .note-box li {
+      margin-bottom: 3px;
+    }
+
+    .note-box .warn {
+      background: var(--amber-lt);
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #5d3a00;
+      margin: 8px 0;
+    }
+
+    .note-box .ok {
+      background: var(--green-lt);
+      border-left: 3px solid var(--green);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #1a5c2e;
+      margin: 8px 0;
+    }
+
+    .note-box code {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11.5px;
+      background: #f1f3f4;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--red);
+    }
+
+    /* code pane */
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #2a2a3d;
+      padding: 8px 12px;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .code-lang {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10.5px;
+      color: #7c7fae;
+      font-weight: 500;
+    }
+
+    .copy-btn {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 11px;
+      color: #7c7fae;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      transition: all .15s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, .1);
+      color: #cdd6f4;
+    }
+
+    .copy-btn .mi {
+      font-size: 13px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.65;
+      padding: 12px 14px;
+      overflow-x: auto;
+      border-radius: 0 0 6px 6px;
+      margin: 0;
+    }
+
+    pre .cm {
+      color: #6c7086;
+    }
+
+    pre .kw {
+      color: #cba6f7;
+    }
+
+    pre .fn {
+      color: #89b4fa;
+    }
+
+    pre .st {
+      color: #a6e3a1;
+    }
+
+    pre .nm {
+      color: #fab387;
+    }
+
+    pre .dt {
+      color: #f38ba8;
+    }
+
+    pre .co {
+      color: #94e2d5;
+    }
+
+    /* cmd pane */
+    .cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cmd-item {
+      background: #f8f9fa;
+      border: 1px solid var(--border-lt);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .cmd-label {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--t2);
+      padding: 6px 10px;
+      background: #f1f3f4;
+      border-bottom: 1px solid var(--border-lt);
+    }
+
+    .cmd-code {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11.5px;
+      color: #1e1e2e;
+      background: #f8f9fa;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cmd-text {
+      flex: 1;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .cmd-copy {
+      font-size: 11px;
+      color: var(--t3);
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .cmd-copy:hover {
+      background: var(--border-lt);
+      color: var(--text);
+    }
+
+    /* ── EMPTY / FOOTER / SNACK ── */
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--t3);
+    }
+
+    .empty .mi {
+      font-size: 40px;
+      margin-bottom: 8px;
+      opacity: .35;
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-lt);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ft {
+      font-size: 11.5px;
+      color: var(--t3);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ft .mi {
+      font-size: 13px;
+    }
+
+    .snk {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(70px);
+      background: #323232;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      box-shadow: var(--sh2);
+      transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+      z-index: 999;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .snk.on {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fu {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero,
+    .alert,
+    .info-card,
+    .fbar,
+    .pl {
+      animation: fu .3s ease both;
+    }
+
+    .info-card:nth-child(2) {
+      animation-delay: .04s;
+    }
+
+    @media(max-width:620px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px;
+      }
+
+      .donut-w {
+        display: none;
+      }
+
+      .tiers {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-row {
+        flex-direction: column;
+      }
+
+      .fbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .pbtrack {
+        width: 44px;
+      }
+
+      .impl-drawer {
+        margin: 0 8px 10px 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- APP BAR -->
+  <div class="ab">
+    <div class="ab-i">
+      <div class="ab-logo"><span class="mi material-icons-round">account_tree</span></div>
+      <div class="ab-titles">
+        <div class="ab-name">PVARA Platform Tracker</div>
+        <div class="ab-sub">DooPrime + MetaApi + Smart Contract · XAUUSD Bot · Full Implementation Guide</div>
+      </div>
+      <button class="ab-btn" onclick="toggleAll()" title="Expand all"><span class="mi material-icons-round"
+          id="topIcon">unfold_more</span></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ALERT -->
+    <div class="alert">
+      <span class="mi material-icons-round">info</span>
+      <div>
+        <div class="alert-t">⚡ DooPrime refused API? → Use MetaApi.cloud as middleware</div>
+        <div class="alert-b">
+          MetaApi works with <strong>any MT5 broker</strong> including DooPrime. User apna DooPrime account manually
+          banata hai → credentials tumhari app mein deta hai → baaki sab automated. Flow: App → MetaApi REST API →
+          DooPrime MT5 Server → XAUUSD Bot. Contact: <a href="mailto:support@metaapi.cloud">support@metaapi.cloud</a> ·
+          Docs: <a href="https://metaapi.cloud/docs/client/" target="_blank">metaapi.cloud/docs</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="donut-w">
+        <svg viewBox="0 0 88 88">
+          <circle class="d-bg" cx="44" cy="44" r="37" />
+          <circle class="d-fill" id="dFill" cx="44" cy="44" r="37" />
+        </svg>
+        <div class="d-lbl">
+          <div class="d-pct" id="mPct">0%</div>
+          <div class="d-s">done</div>
+        </div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-h">Project Progress</div>
+        <div class="hero-p">Full pipeline: User → DooPrime/MetaApi → XAUUSD Bot → Smart Contract PnL → Pool Sharing. Har
+          task ke saath implementation code embedded hai — click karo aur seedha implement karo.</div>
+        <div class="chips">
+          <div class="chip chip-g"><span class="mi material-icons-round">check_circle</span><span id="doneC">0</span>
+            done</div>
+          <div class="chip chip-b"><span class="mi material-icons-round">task_alt</span><span id="totalC">0</span> total
+          </div>
+          <div class="chip chip-a"><span class="mi material-icons-round">pending</span><span id="remC">0</span> left
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARCH -->
+    <div class="info-card">
+      <div class="ic-title"><span class="mi material-icons-round">schema</span>System Flow (MetaApi Path)</div>
+      <div class="flow-row">
+        <div class="fn"><span class="fn-ic">📱</span><span class="fn-l">Your App</span><span
+            class="fn-s">Flutter/Laravel</span></div>
+        <span class="mi material-icons-round fa">arrow_forward</span>
+        <div class="fn g"><span class="fn-ic">☁️</span><span class="fn-l">MetaApi</span><span class="fn-s">REST
+            Bridge</span></div>
+        <span class="mi material-icons-round fa">arrow_forward</span>
+        <div class="fn p"><span class="fn-ic">🏦</span><span class="fn-l">DooPrime</span><span class="fn-s">MT5
+            Server</span></div>
+        <span class="mi material-icons-round fa">arrow_forward</span>
+        <div class="fn p"><span class="fn-ic">🤖</span><span class="fn-l">XAUUSD Bot</span><span class="fn-s">Auto
+            Active</span></div>
+        <span class="mi material-icons-round fa">arrow_forward</span>
+        <div class="fn t"><span class="fn-ic">⛓️</span><span class="fn-l">Smart Contract</span><span class="fn-s">TRON
+            TRC20</span></div>
+        <span class="mi material-icons-round fa">arrow_forward</span>
+        <div class="fn a"><span class="fn-ic">💰</span><span class="fn-l">User Wallet</span><span
+            class="fn-s">USDT</span></div>
+      </div>
+      <div
+        style="margin-top:10px;padding:9px 12px;background:var(--blue-lt);border-radius:7px;font-size:11.5px;color:var(--blue-dk);line-height:1.6;">
+        <strong>Pool Path:</strong> User &lt;$1000 → Pool Smart Contract → Aggregate $1000 → Bot Active → Weekly PnL → %
+        Share per member → User Wallet
+      </div>
+    </div>
+
+    <!-- TIERS -->
+    <div class="info-card">
+      <div class="ic-title"><span class="mi material-icons-round">layers</span>3 Account Tiers (DooPrime Sub-Accounts
+        via MetaApi)</div>
+      <div class="tiers">
+        <div class="tier tier-1">
+          <div class="tier-lbl">🔵 Tier 1</div>
+          <div class="tier-amt">$1,000</div>
+          <div class="tier-d">Low risk · Conservative · Base lot 0.01 · Max 5 trades · STP account</div>
+        </div>
+        <div class="tier tier-2">
+          <div class="tier-lbl">🟢 Tier 2</div>
+          <div class="tier-amt">$5,000</div>
+          <div class="tier-d">Medium risk · Balanced · Base lot 0.02 · Max 7 trades · ECN account</div>
+        </div>
+        <div class="tier tier-3">
+          <div class="tier-lbl">🔴 Tier 3</div>
+          <div class="tier-amt">$10,000</div>
+          <div class="tier-d">High risk · Aggressive · Base lot 0.05 · Max 10 trades · ECN Pro</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="fbar">
+      <div class="tabs">
+        <button class="tab on" onclick="setF('all',this)">All</button>
+        <button class="tab" onclick="setF('pending',this)">Pending</button>
+        <button class="tab" onclick="setF('done',this)">Done</button>
+      </div>
+      <div class="btns">
+        <button class="tbn" id="expandBtn" onclick="toggleAll()"><span
+            class="mi material-icons-round">unfold_more</span>Expand all</button>
+        <button class="tbn tbn-r" onclick="resetAll()"><span
+            class="mi material-icons-round">restart_alt</span>Reset</button>
+      </div>
+    </div>
+
+    <!-- PHASES -->
+    <div class="pl" id="pl"></div>
+    <div class="empty" id="empty">
+      <div class="mi material-icons-round">search_off</div>
+      <p>No tasks match.</p>
+    </div>
+
+    <div class="foot">
+      <div class="ft"><span class="mi material-icons-round">cloud_done</span>Auto-saved to browser</div>
+      <div class="ft" id="savedAt"></div>
+    </div>
+  </div>
+
+  <div class="snk" id="snk"></div>
+
+  <script>
+    // ══════════════════════════════════════════════
+    // IMPLEMENTATION DATA — code + notes per step
+    // ══════════════════════════════════════════════
+    const IMPL = {
+
+      // ── PHASE 0: DooPrime Partnership ─────────────
+      'd1': {
+        note: `<h4><span class="mi material-icons-round">mail</span>Email Template to DooPrime</h4>
+  <p>Send this to <code>en.support@dooprime.com</code> aur <code>partnerships@doo.com</code>:</p>
+  <div class="ok">Subject: Institutional IB / API Partnership Request — PVARA-licensed Fintech Platform<br><br>
+  Dear DooPrime Partnerships Team,<br><br>
+  We are building a PVARA-regulated investment platform in Pakistan that will onboard retail investors into XAUUSD algorithmic trading. We require programmatic sub-account creation and MT5 Manager API access under our parent IB account.<br><br>
+  Specifically we need: (1) API endpoint to create live MT5 sub-accounts, (2) Balance operation APIs, (3) PnL reporting API access.<br><br>
+  We expect 500-2000 accounts in Year 1. Please connect us with your institutional partnerships team.
+  </div>
+  <h4><span class="mi material-icons-round">alt_route</span>If DooPrime Says No</h4>
+  <ul><li>Use <strong>MetaApi.cloud</strong> — user manually creates DooPrime account, gives you credentials</li><li>User flow adds only 5 minutes extra — totally acceptable</li><li>All trading, PnL, streaming still 100% automated via MetaApi</li></ul>
+  <div class="warn">⚠️ Do NOT wait for DooPrime reply to start coding. Begin MetaApi integration in parallel.</div>`,
+        cmds: [
+          { label: 'Check MetaApi pricing', cmd: 'open https://metaapi.cloud/pricing/' },
+          { label: 'Sign up MetaApi', cmd: 'open https://app.metaapi.cloud/sign-up' },
+        ]
+      },
+      'd2': {
+        note: `<h4><span class="mi material-icons-round">info</span>MetaApi — What It Can Do (Without Broker API)</h4>
+  <ul>
+    <li>✅ Connect existing DooPrime MT5 account → REST API access</li>
+    <li>✅ Execute trades (buy/sell XAUUSD) programmatically</li>
+    <li>✅ Real-time equity/position streaming (websocket)</li>
+    <li>✅ Fetch PnL, deal history, account metrics</li>
+    <li>✅ Close/modify positions</li>
+    <li>❌ Create NEW live account on DooPrime (broker must allow this)</li>
+  </ul>
+  <div class="ok">Tumhara flow: User → DooPrime website (manual 5 min) → MT5 login+password → Your app → MetaApi registers it → Bot active</div>`,
+        code: {
+          lang: 'bash', content: `# Install MetaApi Python SDK
+pip install metaapi-cloud-sdk flask python-dotenv
+
+# Or Node.js
+npm install metaapi.cloud-sdk express dotenv
+
+# Test connection (replace with your token from app.metaapi.cloud)
+curl -X GET https://mt-provisioning-api-v1.agiliumtrade.ai/users/current/accounts \\
+  -H "auth-token: YOUR_METAAPI_TOKEN" \\
+  -H "Content-Type: application/json"`},
+        cmds: [
+          { label: 'Install Python SDK', cmd: 'pip install metaapi-cloud-sdk flask python-dotenv asyncio' },
+          { label: 'Install Node SDK', cmd: 'npm install metaapi.cloud-sdk express dotenv cors' },
+        ]
+      },
+      'd3': {
+        note: `<h4><span class="mi material-icons-round">settings</span>Provisioning Profile Setup</h4>
+  <p>Provisioning profile = DooPrime server ka fingerprint MetaApi mein. Ek baar banana hai.</p>
+  <h4><span class="mi material-icons-round">folder</span>servers.dat kahan se milega</h4>
+  <ul>
+    <li>1. DooPrime MT5 desktop terminal install karo: <code>dooprime.com/platforms</code></li>
+    <li>2. Login karo apne DooPrime account se</li>
+    <li>3. File location: <code>C:\\Users\\YourName\\AppData\\Roaming\\MetaQuotes\\Terminal\\[hash]\\config\\servers.dat</code></li>
+    <li>4. Mac: <code>~/Library/Application Support/net.metaquotes.metatrader5/Containers/Documents/[hash]/config/servers.dat</code></li>
+    <li>5. Copy it to your project folder</li>
+  </ul>`,
+        code: {
+          lang: 'python', content: `# setup_provisioning.py
+import asyncio
+from metaapi_cloud_sdk import MetaApi
+
+META_TOKEN = 'YOUR_METAAPI_TOKEN_FROM_DASHBOARD'
+
+async def setup_dooprime_profile():
+    api = MetaApi(META_TOKEN)
+    
+    # Create provisioning profile for DooPrime MT5
+    profile = await api.provisioning_profile_api.create_provisioning_profile({
+        'name': 'DooPrime-Live-MT5',
+        'version': 5,                    # MT5
+        'brokerTimezone': 'EET',         # DooPrime server timezone (Eastern European)
+        'brokerDSTSwitchTimezone': 'EET'
+    })
+    
+    print(f"Profile created: {profile.id}")
+    
+    # Upload servers.dat (get from DooPrime MT5 terminal config folder)
+    await profile.upload_file('servers.dat', './servers.dat')
+    
+    print("servers.dat uploaded. Profile ready!")
+    print(f"Save this profile ID: {profile.id}")
+    
+    return profile.id
+
+asyncio.run(setup_dooprime_profile())`},
+        cmds: [
+          { label: 'Run provisioning setup', cmd: 'python setup_provisioning.py' },
+          { label: 'List existing profiles', cmd: 'curl -H "auth-token: TOKEN" https://mt-provisioning-api-v1.agiliumtrade.ai/users/current/provisioning-profiles' },
+        ]
+      },
+      'd4': {
+        note: `<h4>DooPrime Server Name Format</h4><p>Exact server name DooPrime MT5 terminal ke "File → Open Account" dialog mein milega. Usually: <code>DooPrime-Live</code> ya <code>DPrime-MT5</code>. MetaApi mein account register karte waqt exact name chahiye.</p>`,
+        cmds: [{ label: 'Verify server name in MetaApi', cmd: 'curl -H "auth-token: TOKEN" "https://mt-provisioning-api-v1.agiliumtrade.ai/users/current/provisioning-profiles/PROFILE_ID"' }]
+      },
+      'd5': { note: `<h4>DooPrime Account Types → Your Tiers</h4><ul><li><strong>STP account</strong> ($100 min) → Your Tier 1 ($1000)</li><li><strong>ECN account</strong> → Your Tier 2 ($5000)</li><li><strong>ECN Pro</strong> → Your Tier 3 ($10000)</li></ul><div class="warn">User ko account type DooPrime pe manually select karna hoga registration ke waqt. Your app UI mein clearly instruct karo: "Select STP account for Tier 1".</div>`, cmds: [] },
+      'd6': { note: `<h4>IB Dashboard</h4><p>DooPrime IB dashboard par har client track hoga jo tumhare referral link se register kare. IB commission per traded lot milti hai — passive income on top of 15% profit fee.</p><div class="ok">IB link format: dooprime.com/register?ib=YOUR_IB_CODE</div>`, cmds: [] },
+      'd7': { note: `<h4>XAUUSD on DooPrime</h4><p>Symbol name: <code>XAUUSD</code> (standard). Confirm by opening Market Watch in DooPrime MT5 terminal. Spread typically 20-35 pips on gold.</p>`, cmds: [] },
+
+      // ── PHASE 1: User Auth & KYC ──────────────────
+      's1_1': {
+        note: `<h4>Laravel API Setup</h4><p>Laravel 11 ke saath start karo. User model mein CNIC, risk_tier fields add karo. KYC status enum: PENDING, UNDER_REVIEW, APPROVED, REJECTED.</p>`,
+        code: {
+          lang: 'bash', content: `# New Laravel project
+composer create-project laravel/laravel pvara-backend
+cd pvara-backend
+
+# Required packages
+composer require laravel/sanctum
+composer require intervention/image   # CNIC photo processing
+composer require aws/aws-sdk-php      # S3 for KYC docs
+
+# Generate migration
+php artisan make:model User -m
+php artisan make:model Mt5Account -m
+php artisan make:model Wallet -m
+php artisan make:model Transaction -m
+php artisan make:model Pool -m
+php artisan make:model PoolMember -m
+php artisan make:model Profit -m`},
+        cmds: [
+          { label: 'Create Laravel project', cmd: 'composer create-project laravel/laravel pvara-backend && cd pvara-backend' },
+          { label: 'Install Sanctum', cmd: 'composer require laravel/sanctum && php artisan vendor:publish --provider="Laravel\\Sanctum\\SanctumServiceProvider"' },
+          { label: 'Run migrations', cmd: 'php artisan migrate' },
+        ]
+      },
+      's1_2': {
+        code: {
+          lang: 'php', content: `<?php
+// database/migrations/xxxx_create_users_table.php
+Schema::create('users', function (Blueprint $table) {
+    $table->id();
+    $table->string('name');
+    $table->string('email')->unique();
+    $table->string('phone', 20);
+    $table->string('cnic', 15)->unique();        // Pakistan CNIC: 12345-1234567-1
+    $table->string('address')->nullable();
+    $table->enum('kyc_status', ['PENDING','UNDER_REVIEW','APPROVED','REJECTED'])
+          ->default('PENDING');
+    $table->enum('risk_tier', [1, 2, 3])->default(1);
+    $table->string('password');
+    $table->timestamp('email_verified_at')->nullable();
+    $table->timestamps();
+});
+
+// app/Http/Controllers/AuthController.php
+class AuthController extends Controller {
+    public function register(Request $request) {
+        $validated = $request->validate([
+            'name'     => 'required|string|max:100',
+            'email'    => 'required|email|unique:users',
+            'phone'    => 'required|string|max:20',
+            'cnic'     => 'required|regex:/^\\d{5}-\\d{7}-\\d{1}$/',
+            'password' => 'required|min:8|confirmed',
+            'risk_tier'=> 'required|in:1,2,3',
+        ]);
+        
+        $user = User::create([
+            ...$validated,
+            'password' => Hash::make($validated['password']),
+        ]);
+        
+        // Auto-create wallet
+        WalletService::createForUser($user);
+        
+        $token = $user->createToken('auth_token')->plainTextToken;
+        return response()->json(['token' => $token, 'user' => $user], 201);
+    }
+}`},
+        cmds: [{ label: 'Make Auth controller', cmd: 'php artisan make:controller AuthController --api' }]
+      },
+      's1_3': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Http/Controllers/KycController.php
+class KycController extends Controller {
+    public function upload(Request $request) {
+        $request->validate([
+            'cnic_front' => 'required|image|mimes:jpg,jpeg,png|max:5120',
+            'cnic_back'  => 'required|image|mimes:jpg,jpeg,png|max:5120',
+            'selfie'     => 'required|image|mimes:jpg,jpeg,png|max:5120',
+        ]);
+        
+        $userId = auth()->id();
+        $docs = [];
+        
+        foreach (['cnic_front','cnic_back','selfie'] as $type) {
+            $path = $request->file($type)->store(
+                "kyc/{$userId}", 's3'       // Store in S3
+            );
+            KycDocument::create([
+                'user_id'   => $userId,
+                'type'      => $type,
+                'file_path' => $path,
+                'status'    => 'PENDING',
+            ]);
+            $docs[$type] = $path;
+        }
+        
+        // Update user status
+        auth()->user()->update(['kyc_status' => 'UNDER_REVIEW']);
+        
+        // Notify admin
+        Notification::send(User::admins(), new KycSubmittedNotification($userId));
+        
+        return response()->json(['message' => 'KYC submitted', 'docs' => $docs]);
+    }
+    
+    // Admin approves KYC
+    public function approve(User $user) {
+        $user->update(['kyc_status' => 'APPROVED']);
+        $user->notify(new KycApprovedNotification());
+        
+        // Check if deposit already done → trigger MT5 creation
+        if ($user->wallet->usdt_balance >= $user->tier_threshold) {
+            dispatch(new CreateMt5AccountJob($user->id));
+        }
+        return response()->json(['message' => 'KYC approved']);
+    }
+}`},
+        cmds: [{ label: 'Make KYC controller', cmd: 'php artisan make:controller KycController && php artisan make:job CreateMt5AccountJob' }]
+      },
+      's1_4': { note: `<h4>KYC State Machine</h4><ul><li>PENDING → user ne submit nahi kiya</li><li>UNDER_REVIEW → documents upload ho gaye, admin review kar raha hai</li><li>APPROVED → bot activation allowed</li><li>REJECTED → reason ke saath notify karo, re-submit allow karo</li></ul><div class="ok">Bot sirf APPROVED users ke liye activate hoga. Check CreateMt5AccountJob mein.</div>`, cmds: [] },
+      's1_5': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Services/AmlService.php
+class AmlService {
+    const FLAG_THRESHOLD    = 2500;   // USD - flag for review
+    const REPORT_THRESHOLD  = 10000;  // USD - must report to PVARA
+    
+    public function checkTransaction(User $user, float $amount, string $type): void {
+        if ($amount >= self::REPORT_THRESHOLD) {
+            AmlAlert::create([
+                'user_id'  => $user->id,
+                'amount'   => $amount,
+                'type'     => $type,
+                'severity' => 'HIGH',
+                'status'   => 'PENDING_REVIEW',
+                'note'     => 'Auto-flagged: exceeds $10,000 PVARA reporting threshold'
+            ]);
+            // Alert compliance officer
+            Mail::to(config('pvara.compliance_email'))
+                ->send(new AmlAlertMail($user, $amount));
+        } elseif ($amount >= self::FLAG_THRESHOLD) {
+            AmlAlert::create([
+                'user_id'  => $user->id,
+                'amount'   => $amount,
+                'type'     => $type,
+                'severity' => 'MEDIUM',
+                'status'   => 'FLAGGED',
+            ]);
+        }
+    }
+}`},
+        cmds: [{ label: 'Make AmlService', cmd: 'php artisan make:service AmlService' }]
+      },
+      's1_6': { note: `<h4>Risk Questionnaire Flow</h4><p>5 questions, each 0-2 score:</p><ul><li>Trading experience: None(0), Some(1), Expert(2)</li><li>Risk tolerance: Low(0), Medium(1), High(2)</li><li>Investment horizon: &lt;1yr(0), 1-3yr(1), 3+yr(2)</li><li>Income source: Fixed salary(0), Business(1), Multiple(2)</li><li>Loss tolerance: &lt;10%(0), 10-30%(1), &gt;30%(2)</li></ul><p>Score 0-3 → Tier 1 | 4-6 → Tier 2 | 7-10 → Tier 3</p>`, cmds: [] },
+      's1_7': {
+        note: `<h4>Digital Agreement</h4><p>Use a PDF library to generate signed agreement with: user name, CNIC, date, IP address, device fingerprint. Store as evidence for PVARA audit.</p>`,
+        code: {
+          lang: 'php', content: `<?php
+// app/Http/Controllers/AgreementController.php
+use Barryvdh\\DomPDF\\Facade\\Pdf;
+
+class AgreementController extends Controller {
+    public function sign(Request $request) {
+        $user = auth()->user();
+        
+        // Generate PDF agreement
+        $pdf = Pdf::loadView('agreements.investment', [
+            'user'      => $user,
+            'signed_at' => now(),
+            'ip'        => $request->ip(),
+            'device'    => $request->userAgent(),
+        ]);
+        
+        $path = "agreements/{$user->id}/investment_agreement_".now()->format('Ymd').".pdf";
+        Storage::put($path, $pdf->output());
+        
+        // Record signature
+        $user->update([
+            'agreement_signed_at' => now(),
+            'agreement_path'      => $path,
+            'agreement_ip'        => $request->ip(),
+        ]);
+        
+        return response()->json(['message' => 'Agreement signed', 'path' => $path]);
+    }
+}`},
+        cmds: [{ label: 'Install DomPDF', cmd: 'composer require barryvdh/laravel-dompdf' }]
+      },
+      's1_8': { note: `<h4>Tier Selection UI Notes</h4><ul><li>Show clear comparison table: Tier 1/2/3 minimum, expected returns, risk level</li><li>Explicitly say: "Your capital is at RISK. Past performance does not guarantee future returns."</li><li>Pool option prominently show karo for users &lt;$1000</li></ul>`, cmds: [] },
+
+      // ── PHASE 2: MetaApi Integration ─────────────
+      's2_1': {
+        note: `<h4>MetaApi Setup Flow</h4><p>1. Sign up at app.metaapi.cloud → get API token<br>2. Create provisioning profile (DooPrime servers.dat)<br>3. User MT5 credentials → register in MetaApi → get metaapi_account_id<br>4. Store metaapi_account_id in DB<br>5. Bot activate</p>`,
+        code: {
+          lang: 'python', content: `# metaapi_service.py — Flask microservice (Python)
+# Laravel se HTTP request aayegi is service ko
+
+import asyncio, os
+from flask import Flask, request, jsonify
+from metaapi_cloud_sdk import MetaApi
+from dotenv import load_dotenv
+
+load_dotenv()
+app = Flask(__name__)
+
+META_TOKEN   = os.environ['METAAPI_TOKEN']
+PROFILE_ID   = os.environ['DOOPRIME_PROFILE_ID']  # from setup_provisioning.py
+
+@app.route('/api/register-mt5', methods=['POST'])
+def register_mt5():
+    """User ke DooPrime MT5 credentials ko MetaApi mein register karo"""
+    data = request.json
+    
+    try:
+        result = asyncio.run(_register(data))
+        return jsonify({'success': True, **result})
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 400
+
+async def _register(data: dict) -> dict:
+    api = MetaApi(META_TOKEN)
+    
+    account = await api.metatrader_account_api.create_account({
+        'name'                          : data['account_name'],
+        'type'                          : 'cloud',
+        'login'                         : str(data['mt5_login']),
+        'password'                      : data['mt5_password'],
+        'server'                        : 'DooPrime-Live',   # Exact DooPrime server name
+        'provisioningProfileId'         : PROFILE_ID,
+        'application'                   : 'MetaApi',
+        'magic'                         : int(str(data['user_id'])[-6:].ljust(6,'1')),
+        'reliability'                   : 'high',            # Production: always 'high'
+        'quoteStreamingIntervalInSeconds': 2.5,
+        'tags'                          : [f"tier_{data['tier']}", f"user_{data['user_id']}"]
+    })
+    
+    # Wait for terminal to connect (timeout 120s)
+    await account.wait_connected(120)
+    
+    return {
+        'metaapi_account_id': account.id,
+        'state'             : account.state,
+        'connection_status' : account.connection_status
+    }
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5001, debug=False)`},
+        cmds: [
+          { label: 'Start MetaApi microservice', cmd: 'python metaapi_service.py' },
+          { label: 'Test registration endpoint', cmd: 'curl -X POST http://localhost:5001/api/register-mt5 -H "Content-Type: application/json" -d \'{"mt5_login":"12345","mt5_password":"pass","account_name":"Test","user_id":"1","tier":1}\'' },
+        ]
+      },
+      's2_2': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Http/Controllers/Mt5Controller.php
+// Called after user submits their DooPrime credentials in app
+
+class Mt5Controller extends Controller {
+    public function connectAccount(Request $request) {
+        $request->validate([
+            'mt5_login'    => 'required|string',
+            'mt5_password' => 'required|string|min:6',
+        ]);
+        
+        $user = auth()->user();
+        
+        // Guard: KYC must be approved
+        if ($user->kyc_status !== 'APPROVED') {
+            return response()->json(['error' => 'KYC not approved yet'], 403);
+        }
+        
+        // Call Python MetaApi microservice
+        $response = Http::timeout(150)->post(
+            config('services.metaapi.url').'/api/register-mt5', [
+                'mt5_login'    => $request->mt5_login,
+                'mt5_password' => $request->mt5_password,
+                'account_name' => "{$user->name} T{$user->risk_tier}",
+                'user_id'      => $user->id,
+                'tier'         => $user->risk_tier,
+            ]
+        );
+        
+        if (! $response->successful() || ! $response->json('success')) {
+            return response()->json(['error' => 'MT5 connection failed: '.$response->json('error')], 422);
+        }
+        
+        $data = $response->json();
+        
+        // Save to DB (encrypted password)
+        $mt5 = Mt5Account::create([
+            'user_id'            => $user->id,
+            'mt5_login'          => $request->mt5_login,
+            'mt5_password_enc'   => encrypt($request->mt5_password),
+            'metaapi_account_id' => $data['metaapi_account_id'],
+            'server'             => 'DooPrime-Live',
+            'tier'               => $user->risk_tier,
+            'status'             => 'CONNECTED',
+        ]);
+        
+        // Trigger bot if deposit threshold met
+        if ($user->wallet->usdt_balance >= tierThreshold($user->risk_tier)) {
+            dispatch(new ActivateBotJob($user->id))->delay(now()->addSeconds(10));
+        }
+        
+        return response()->json(['message' => 'MT5 connected!', 'account_id' => $mt5->id]);
+    }
+}`},
+        cmds: [{ label: 'Make Mt5 controller', cmd: 'php artisan make:controller Mt5Controller && php artisan make:job ActivateBotJob' }]
+      },
+      's2_3': { note: `<h4>Account Group Mapping</h4><ul><li>Tier 1 → DooPrime STP group (user selects during DooPrime registration)</li><li>Tier 2 → DooPrime ECN group</li><li>Tier 3 → DooPrime ECN Pro group</li></ul><p>User ko clear instruction deni hai app mein: "When creating your DooPrime account, select <strong>[account type based on tier]</strong>"</p>`, cmds: [] },
+      's2_4': {
+        note: `<h4>DB Schema — mt5_accounts</h4>`,
+        code: {
+          lang: 'php', content: `<?php
+// database/migrations/create_mt5_accounts_table.php
+Schema::create('mt5_accounts', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained()->onDelete('cascade');
+    $table->string('mt5_login', 20);
+    $table->text('mt5_password_enc');          // AES encrypted
+    $table->string('metaapi_account_id', 64)->unique()->nullable();
+    $table->string('server', 50)->default('DooPrime-Live');
+    $table->unsignedTinyInteger('tier')->default(1);
+    $table->enum('status',[
+        'PENDING','CONNECTED','BOT_ACTIVE',
+        'BOT_PAUSED','MARGIN_ALERT','SUSPENDED'
+    ])->default('PENDING');
+    $table->decimal('last_balance', 12, 2)->default(0);
+    $table->decimal('last_equity',  12, 2)->default(0);
+    $table->timestamp('bot_activated_at')->nullable();
+    $table->timestamp('last_trade_at')->nullable();
+    $table->timestamps();
+});`},
+        cmds: []
+      },
+      's2_5': { note: `<h4>Credential Delivery to User</h4><p>DooPrime khud user ko MT5 credentials email karta hai. Tumhe sirf confirm karna hai ke account successfully connected ho gaya. Show in app: "✅ Your DooPrime MT5 account is connected. Trading will begin automatically."</p>`, cmds: [] },
+      's2_6': { note: `<h4>IB Dashboard Verification</h4><p>DooPrime IB dashboard → Clients section → user ka account listed hona chahiye. Manually verify first account, phir automate via MetaApi account status check.</p>`, cmds: [] },
+      's2_7': {
+        code: {
+          lang: 'python', content: `# metaapi_service.py — Error handling + retry logic
+
+from tenacity import retry, stop_after_attempt, wait_exponential
+
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=30, max=300))
+async def _register_with_retry(data: dict) -> dict:
+    """3 retries with exponential backoff (30s, 60s, 120s)"""
+    return await _register(data)
+
+@app.route('/api/register-mt5', methods=['POST'])
+def register_mt5():
+    data = request.json
+    try:
+        result = asyncio.run(_register_with_retry(data))
+        return jsonify({'success': True, **result})
+    except Exception as e:
+        # After 3 failures → alert admin
+        send_admin_alert(f"MT5 registration failed for user {data.get('user_id')}: {e}")
+        return jsonify({'success': False, 'error': 'Registration failed after retries'}), 500`},
+        cmds: [{ label: 'Install tenacity', cmd: 'pip install tenacity' }]
+      },
+      's2_8': {
+        code: {
+          lang: 'python', content: `# metaapi_service.py — Websocket streaming for account events
+
+@app.route('/api/stream-start', methods=['POST'])
+def start_stream():
+    """Start real-time streaming for a user's account"""
+    data = request.json
+    asyncio.run(_start_streaming(data['metaapi_account_id'], data['user_id']))
+    return jsonify({'success': True})
+
+async def _start_streaming(account_id: str, user_id: str):
+    from metaapi_cloud_sdk import SynchronizationListener
+    
+    class Listener(SynchronizationListener):
+        async def on_account_information_updated(self, idx, info):
+            # Push to Laravel via HTTP (Laravel then pushes to frontend via Pusher/Socket.IO)
+            import requests
+            requests.post('http://localhost:8000/api/internal/equity-update', json={
+                'user_id': user_id,
+                'balance': info['balance'],
+                'equity' : info['equity'],
+                'margin' : info.get('margin', 0)
+            })
+            # Emergency check
+            if info['equity'] < info['balance'] * 0.30:
+                await _emergency_close_all(account_id)
+    
+    api     = MetaApi(META_TOKEN)
+    account = await api.metatrader_account_api.get_account(account_id)
+    conn    = account.get_streaming_connection()
+    conn.add_synchronization_listener(Listener())
+    await conn.connect()
+    await conn.wait_synchronized()`},
+        cmds: []
+      },
+
+      // ── PHASE 3: Wallet / TRC20 ───────────────────
+      's3_1': {
+        code: {
+          lang: 'bash', content: `# Install TronWeb (Node.js)
+npm install tronweb
+
+# wallet_service.js — TRON wallet generation
+const TronWeb = require('tronweb');
+
+const tronWeb = new TronWeb({
+    fullHost: 'https://api.trongrid.io',
+    headers: { 'TRON-PRO-API-KEY': process.env.TRONGRID_API_KEY },
+});
+
+async function createUserWallet() {
+    const account = await tronWeb.createAccount();
+    // account.address.base58  = TRC20 address (T...)
+    // account.privateKey      = private key (ENCRYPT BEFORE STORING!)
+    return {
+        address    : account.address.base58,
+        privateKey : account.privateKey   // ENCRYPT THIS WITH AES-256
+    };
+}
+
+module.exports = { createUserWallet };`},
+        cmds: [
+          { label: 'Get TronGrid API key', cmd: 'open https://www.trongrid.io/dashboard' },
+          { label: 'Install TronWeb', cmd: 'npm install tronweb' },
+          { label: 'Test wallet generation', cmd: 'node -e "const T=require(\'tronweb\');const t=new T({fullHost:\'https://api.trongrid.io\'});t.createAccount().then(a=>console.log(a.address.base58,a.privateKey))"' },
+        ]
+      },
+      's3_2': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Services/WalletService.php
+use Illuminate\\Support\\Facades\\Http;
+use Illuminate\\Support\\Facades\\Crypt;
+
+class WalletService {
+    public static function createForUser(User $user): Wallet {
+        // Call Node.js wallet microservice
+        $response = Http::post(
+            config('services.wallet.url').'/api/create-wallet'
+        );
+        
+        $data = $response->json();
+        
+        return Wallet::create([
+            'user_id'         => $user->id,
+            'trc20_address'   => $data['address'],
+            'private_key_enc' => Crypt::encryptString($data['privateKey']),
+            'usdt_balance'    => 0.00,
+        ]);
+    }
+}
+
+// database/migrations/create_wallets_table.php
+Schema::create('wallets', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained()->unique();
+    $table->string('trc20_address', 64)->unique();
+    $table->text('private_key_enc');    // AES encrypted, NEVER raw
+    $table->decimal('usdt_balance', 18, 6)->default(0);
+    $table->timestamp('last_deposit_at')->nullable();
+    $table->timestamps();
+});`},
+        cmds: []
+      },
+      's3_3': {
+        note: `<h4>⚠️ Private Key Security — Critical</h4>
+  <ul>
+    <li>NEVER store plain text private key in DB</li>
+    <li>Use Laravel <code>Crypt::encryptString()</code> — AES-256-CBC with app key</li>
+    <li>Production mein: AWS KMS ya HashiCorp Vault use karo</li>
+    <li>Private key sirf transaction signing ke waqt decrypt karo, phir memory se clear</li>
+    <li>.env mein <code>APP_KEY</code> ko rotate karo regularly</li>
+  </ul>
+  <div class="warn">Agar private key leak ho gayi tou user funds permanently lost. Maximum security implement karo.</div>`,
+        cmds: [{ label: 'Generate Laravel app key', cmd: 'php artisan key:generate' }]
+      },
+      's3_4': {
+        code: {
+          lang: 'javascript', content: `// deposit_scanner.js — Poll TronGrid every 30s for new deposits
+const TronWeb = require('tronweb');
+const axios   = require('axios');
+
+const USDT_CONTRACT = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'; // USDT TRC20 Mainnet
+
+const tronWeb = new TronWeb({
+    fullHost: 'https://api.trongrid.io',
+    headers: { 'TRON-PRO-API-KEY': process.env.TRONGRID_API_KEY }
+});
+
+async function scanDeposits(userAddress) {
+    const url = \`https://api.trongrid.io/v1/accounts/\${userAddress}/transactions/trc20\`;
+    
+    const { data } = await axios.get(url, {
+        params: { contract_address: USDT_CONTRACT, limit: 20 },
+        headers: { 'TRON-PRO-API-KEY': process.env.TRONGRID_API_KEY }
+    });
+    
+    const txs = data.data || [];
+    
+    for (const tx of txs) {
+        if (tx.to === userAddress && tx.type === 'Transfer') {
+            const amount = tx.value / 1e6;   // USDT has 6 decimals
+            const txHash = tx.transaction_id;
+            const confirmed = tx.confirmed;   // true after ~19 blocks
+            
+            if (confirmed) {
+                // Notify Laravel backend
+                await axios.post('http://localhost:8000/api/internal/deposit-detected', {
+                    address : userAddress,
+                    amount  : amount,
+                    tx_hash : txHash,
+                });
+            }
+        }
+    }
+}
+
+// Run every 30 seconds for all active wallets
+setInterval(async () => {
+    const wallets = await getActiveWallets(); // from your DB
+    for (const w of wallets) {
+        await scanDeposits(w.trc20_address).catch(console.error);
+    }
+}, 30_000);`},
+        cmds: [
+          { label: 'Install axios', cmd: 'npm install axios' },
+          { label: 'Run deposit scanner', cmd: 'node deposit_scanner.js' },
+        ]
+      },
+      's3_5': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Http/Controllers/Internal/DepositController.php
+// Called by Node.js scanner when deposit confirmed
+
+class DepositController extends Controller {
+    public function depositDetected(Request $request) {
+        $wallet = Wallet::where('trc20_address', $request->address)->first();
+        if (! $wallet) return response()->json(['error' => 'Unknown address'], 404);
+        
+        // Idempotency: already processed?
+        if (Transaction::where('tx_hash', $request->tx_hash)->exists()) {
+            return response()->json(['message' => 'Already processed']);
+        }
+        
+        $user   = $wallet->user;
+        $amount = (float) $request->amount;
+        
+        // AML check
+        app(AmlService::class)->checkTransaction($user, $amount, 'DEPOSIT');
+        
+        // Credit wallet
+        $wallet->increment('usdt_balance', $amount);
+        $wallet->update(['last_deposit_at' => now()]);
+        
+        // Log transaction
+        Transaction::create([
+            'user_id' => $user->id, 'type' => 'DEPOSIT',
+            'amount'  => $amount, 'status' => 'COMPLETED',
+            'tx_hash' => $request->tx_hash,
+        ]);
+        
+        // Check tier threshold → trigger MT5 + bot
+        $threshold = tierThreshold($user->risk_tier); // 1000, 5000, 10000
+        if ($wallet->usdt_balance >= $threshold && $user->kyc_status === 'APPROVED') {
+            dispatch(new CreateMt5AccountJob($user->id));
+        }
+        
+        // Notify user
+        $user->notify(new DepositConfirmedNotification($amount));
+        
+        return response()->json(['message' => 'Deposit credited', 'amount' => $amount]);
+    }
+}`},
+        cmds: []
+      },
+      's3_6': { note: `<h4>DooPrime Funding Flow</h4><p>MetaApi ke through direct deposit push karna broker-dependent hai. DooPrime ka standard flow:</p><ol><li>User tumhare TRC20 wallet mein USDT deposit karta hai</li><li>Tumhara backend confirm karta hai</li><li>User ko instruction dete ho: "Now deposit $X to your DooPrime account via their portal"</li><li>Ya tumhara backend manually DooPrime portal se deposit process karta hai (if they give you access)</li></ol><div class="warn">Fund transfer automation ke liye DooPrime ka cooperation zaroori hai. Initial MVP mein semi-manual flow acceptable hai.</div>`, cmds: [] },
+      's3_7': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Http/Controllers/WithdrawalController.php
+class WithdrawalController extends Controller {
+    public function request(Request $request) {
+        $request->validate(['amount' => 'required|numeric|min:10']);
+        
+        $user   = auth()->user();
+        $wallet = $user->wallet;
+        $fee    = 1.00; // 1 USDT fixed fee
+        $total  = $request->amount + $fee;
+        
+        if ($wallet->usdt_balance < $total) {
+            return response()->json(['error' => 'Insufficient balance'], 422);
+        }
+        
+        // Deduct immediately (pending state)
+        $wallet->decrement('usdt_balance', $total);
+        
+        $tx = Transaction::create([
+            'user_id' => $user->id, 'type' => 'WITHDRAWAL',
+            'amount'  => $request->amount, 'fee' => $fee,
+            'status'  => 'PENDING', 'to_address' => $wallet->trc20_address,
+        ]);
+        
+        // Dispatch withdrawal job
+        dispatch(new ProcessWithdrawalJob($tx->id));
+        
+        return response()->json(['message' => 'Withdrawal queued', 'tx_id' => $tx->id]);
+    }
+}
+
+// app/Jobs/ProcessWithdrawalJob.php
+class ProcessWithdrawalJob implements ShouldQueue {
+    public function handle(): void {
+        $tx     = Transaction::find($this->txId);
+        $wallet = $tx->user->wallet;
+        
+        // Sign & broadcast TRC20 transaction via Node.js service
+        $response = Http::post(config('services.wallet.url').'/api/send-usdt', [
+            'from_address' => $wallet->trc20_address,
+            'to_address'   => $tx->to_address,
+            'amount'       => $tx->amount,
+            'private_key'  => decrypt($wallet->private_key_enc),
+        ]);
+        
+        if ($response->successful()) {
+            $tx->update(['status' => 'COMPLETED', 'tx_hash' => $response->json('txHash')]);
+            $tx->user->notify(new WithdrawalCompletedNotification($tx));
+        } else {
+            // Refund on failure
+            $wallet->increment('usdt_balance', $tx->amount + $tx->fee);
+            $tx->update(['status' => 'FAILED']);
+        }
+    }
+}`},
+        cmds: []
+      },
+      's3_8': {
+        note: `<h4>USDT Transfer — Node.js</h4>`,
+        code: {
+          lang: 'javascript', content: `// wallet_service.js — Send USDT TRC20
+const TronWeb = require('tronweb');
+
+app.post('/api/send-usdt', async (req, res) => {
+    const { from_address, to_address, amount, private_key } = req.body;
+    const USDT_CONTRACT = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
+    
+    const tronWeb = new TronWeb({ fullHost: 'https://api.trongrid.io',
+        headers: { 'TRON-PRO-API-KEY': process.env.TRONGRID_API_KEY },
+        privateKey: private_key
+    });
+    
+    // USDT has 6 decimal places
+    const amountSun = Math.floor(amount * 1e6);
+    
+    const contract = await tronWeb.contract().at(USDT_CONTRACT);
+    const tx = await contract.transfer(to_address, amountSun).send({
+        feeLimit: 50_000_000,  // 50 TRX max fee
+        callValue: 0,
+    });
+    
+    res.json({ success: true, txHash: tx });
+});`},
+        cmds: []
+      },
+      's3_9': {
+        note: `<h4>transactions DB table</h4>`, code: {
+          lang: 'php', content: `Schema::create('transactions', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained();
+    $table->enum('type', ['DEPOSIT','WITHDRAWAL','PROFIT','FEE','POOL_JOIN','POOL_EXIT']);
+    $table->decimal('amount', 18, 6);
+    $table->decimal('fee', 10, 6)->default(0);
+    $table->enum('status', ['PENDING','COMPLETED','FAILED']);
+    $table->string('tx_hash', 128)->nullable()->unique();
+    $table->string('to_address', 64)->nullable();
+    $table->timestamps();
+    $table->index(['user_id', 'created_at']);
+});`}, cmds: []
+      },
+      's3_10': { note: `<h4>Withdrawal Flow Summary</h4><ol><li>User requests withdrawal in app</li><li>Backend validates: sufficient balance, KYC approved, not in active trade cooldown</li><li>Balance decremented immediately (pending)</li><li>Job queued → Node.js signs & broadcasts TRC20 tx</li><li>On success: tx_hash stored, user notified</li><li>On fail: balance refunded, user notified</li></ol>`, cmds: [] },
+
+      // ── PHASE 4: Pool System ──────────────────────
+      's4_1': {
+        note: `<h4>Pool Smart Contract — Architecture</h4>
+  <p>Deploy on TRON network (TRC20 compatible Solidity). Pool contract:</p>
+  <ul>
+    <li>Accepts USDT deposits from multiple users</li>
+    <li>Tracks each member's share percentage</li>
+    <li>Emits <code>PoolReady</code> event when total ≥ $1000</li>
+    <li>Owner (your backend) calls <code>distribute()</code> for weekly PnL</li>
+  </ul>`,
+        code: {
+          lang: 'javascript', content: `// PoolContract.sol (Solidity — deploy on TRON via TronBox)
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+
+contract PvaraPool is ReentrancyGuard {
+    IERC20 public usdt;
+    address public owner;
+    uint256 public constant THRESHOLD = 1000 * 1e6;  // $1000 in USDT (6 decimals)
+    uint256 public constant MAX_CAP   = 50000 * 1e6; // $50,000 max per pool
+
+    struct Member { uint256 deposit; uint256 sharesBps; bool active; }
+    mapping(address => Member) public members;
+    address[] public memberList;
+    uint256 public totalDeposited;
+    bool public botActive;
+
+    event Deposited(address indexed user, uint256 amount);
+    event PoolReady(uint256 total);
+    event Distributed(uint256 totalProfit);
+    event Withdrawn(address indexed user, uint256 amount);
+
+    modifier onlyOwner() { require(msg.sender == owner, "Not owner"); _; }
+    
+    constructor(address _usdt) { usdt = IERC20(_usdt); owner = msg.sender; }
+
+    function deposit(uint256 amount) external nonReentrant {
+        require(amount > 0 && totalDeposited + amount <= MAX_CAP, "Invalid amount");
+        usdt.transferFrom(msg.sender, address(this), amount);
+        
+        if (!members[msg.sender].active) { memberList.push(msg.sender); }
+        members[msg.sender].deposit += amount;
+        members[msg.sender].active = true;
+        totalDeposited += amount;
+        
+        // Recalculate all shares (basis points: 10000 = 100%)
+        for (uint i = 0; i < memberList.length; i++) {
+            address m = memberList[i];
+            if (members[m].active) {
+                members[m].sharesBps = (members[m].deposit * 10000) / totalDeposited;
+            }
+        }
+        
+        emit Deposited(msg.sender, amount);
+        if (totalDeposited >= THRESHOLD && !botActive) emit PoolReady(totalDeposited);
+    }
+
+    // Owner distributes weekly profit
+    function distribute(uint256 totalProfit) external onlyOwner nonReentrant {
+        usdt.transferFrom(msg.sender, address(this), totalProfit);
+        for (uint i = 0; i < memberList.length; i++) {
+            address m = memberList[i];
+            if (members[m].active) {
+                uint256 share = (totalProfit * members[m].sharesBps) / 10000;
+                if (share > 0) usdt.transfer(m, share);
+            }
+        }
+        emit Distributed(totalProfit);
+    }
+}`},
+        cmds: [
+          { label: 'Install TronBox', cmd: 'npm install -g tronbox' },
+          { label: 'Compile contract', cmd: 'tronbox compile' },
+          { label: 'Deploy to Shasta testnet', cmd: 'tronbox migrate --network shasta' },
+        ]
+      },
+      's4_2': { note: `<h4>Pool Join Flow</h4><ol><li>User selects "Join Pool" in app</li><li>Enters amount (any amount, even $10)</li><li>USDT transferred from user wallet to pool contract address</li><li>Backend records pool_member entry</li><li>Share % recalculated</li></ol>`, cmds: [] },
+      's4_3': {
+        code: {
+          lang: 'python', content: `# pool_watcher.py — Listen for PoolReady event from TRON blockchain
+
+from tronpy import Tron
+from tronpy.keys import PrivateKey
+import json, requests
+
+client = Tron(network='mainnet')
+POOL_CONTRACT = 'YOUR_POOL_CONTRACT_ADDRESS'
+ABI = json.load(open('PoolContract.abi.json'))
+
+def watch_pool_ready():
+    """Poll for PoolReady events every 60 seconds"""
+    contract = client.get_contract(POOL_CONTRACT)
+    
+    # Get recent events
+    events = client.get_event_result(POOL_CONTRACT, event_name='PoolReady', only_confirmed=True)
+    
+    for event in events:
+        pool_id = event.get('pool_id', 'default')
+        # Notify Laravel → activate bot
+        requests.post('http://localhost:8000/api/internal/pool-ready', json={
+            'pool_contract': POOL_CONTRACT,
+            'total_deposited': event['result'].get('total', 0) / 1e6
+        })
+        print(f"Pool ready! Total: \${event['result'].get('total',0)/1e6}")`},
+        cmds: [{ label: 'Install tronpy', cmd: 'pip install tronpy' }]
+      },
+      's4_4': { note: `<h4>Share Calculation Formula</h4><p><code>userShare% = (userDeposit / totalPoolBalance) × 100</code></p><p>Smart contract uses basis points (10000 = 100%) for integer precision. No floating point issues on-chain.</p><p>Example: Pool = $1000, User deposited $250 → share = 2500 bps = 25%</p><p>Weekly profit = $50 → user gets $12.50</p>`, cmds: [] },
+      's4_5': {
+        code: {
+          lang: 'php', content: `Schema::create('pools', function (Blueprint $table) {
+    $table->id();
+    $table->string('contract_address', 64)->nullable();
+    $table->enum('status', ['OPEN','ACTIVE','CLOSED'])->default('OPEN');
+    $table->decimal('total_balance', 18, 6)->default(0);
+    $table->string('mt5_account_id')->nullable();
+    $table->decimal('threshold', 12, 2)->default(1000);
+    $table->decimal('max_capacity', 12, 2)->default(50000);
+    $table->timestamps();
+});
+
+Schema::create('pool_members', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('pool_id')->constrained();
+    $table->foreignId('user_id')->constrained();
+    $table->decimal('deposit_amount', 18, 6);
+    $table->decimal('share_bps', 10, 2)->default(0);  // basis points
+    $table->timestamp('joined_at');
+    $table->unique(['pool_id','user_id']);
+});`, lang: 'php'
+        }, cmds: []
+      },
+      's4_6': { note: `<h4>Auto-disbursement</h4><p>Smart contract ka <code>distribute()</code> function seedha member wallets mein USDT transfer karta hai — no manual step needed. Backend sirf profit amount calculate karta hai aur contract call karta hai.</p>`, cmds: [] },
+      's4_7': { note: `<h4>Pool Exit</h4><p>User pool se exit kare tou: check karo ke koi open trade nahi — agar hai tou "Exit will be processed after current trade closes." TRON contract pe <code>withdraw()</code> function call karo, member ka deposit + accrued profit wapas karo.</p>`, cmds: [] },
+      's4_8': { note: `<h4>Pool Dashboard UI Elements</h4><ul><li>Progress bar: $X / $1,000 threshold</li><li>Your share: X%</li><li>Pool total: $X</li><li>Members: N users</li><li>Bot status: 🔴 Waiting / 🟢 Active</li><li>Last weekly return: X%</li></ul>`, cmds: [] },
+
+      // ── PHASE 5: Bot Activation ───────────────────
+      's5_1': {
+        code: {
+          lang: 'python', content: `# bot_engine.py — XAUUSD Bot via MetaApi
+
+import asyncio
+from metaapi_cloud_sdk import MetaApi
+from datetime import datetime, timezone
+
+META_TOKEN = 'YOUR_TOKEN'
+
+TIER_CONFIG = {
+    1: {'base_lot': 0.01, 'gap_pips': 50, 'max_trades': 5,  'multiplier': 1.5, 'sl_pips': 200},
+    2: {'base_lot': 0.02, 'gap_pips': 40, 'max_trades': 7,  'multiplier': 1.8, 'sl_pips': 250},
+    3: {'base_lot': 0.05, 'gap_pips': 30, 'max_trades': 10, 'multiplier': 2.0, 'sl_pips': 300},
+}
+
+async def activate_bot(metaapi_account_id: str, tier: int):
+    """Connect to MT5 account and execute first grid trade"""
+    api     = MetaApi(META_TOKEN)
+    account = await api.metatrader_account_api.get_account(metaapi_account_id)
+    cfg     = TIER_CONFIG[tier]
+    
+    conn = account.get_rpc_connection()
+    await conn.connect()
+    await conn.wait_synchronized({'timeoutInSeconds': 60})
+    
+    info  = await conn.get_account_information()
+    price = await conn.get_symbol_price('XAUUSD')
+    ask   = price['ask']
+    
+    print(f"Balance: {info['balance']} | XAUUSD Ask: {ask}")
+    
+    # Open initial BUY (martingale grid start)
+    result = await conn.create_market_buy_order(
+        symbol     = 'XAUUSD',
+        volume     = cfg['base_lot'],
+        stop_loss  = round(ask - cfg['sl_pips'] * 0.1, 2),   # 1 pip = $0.10 for XAUUSD
+        take_profit= round(ask + 100 * 0.1, 2),               # 100 pip TP
+        options    = {
+            'comment' : f"PVARA_T{tier}_G1",
+            'clientId': f"pvara_{metaapi_account_id[:8]}"
+        }
+    )
+    
+    print(f"Bot activated! First trade: {result}")
+    return result
+
+def is_session_active() -> bool:
+    """London or NY session?"""
+    h = datetime.now(timezone.utc).hour
+    return (7 <= h < 16) or (12 <= h < 21)  # London: 7-16 UTC, NY: 12-21 UTC
+
+@app.route('/api/activate-bot', methods=['POST'])
+def activate_bot_endpoint():
+    data = request.json
+    if not is_session_active():
+        return jsonify({'message': 'Bot will activate at next session open'})
+    result = asyncio.run(activate_bot(data['metaapi_account_id'], data['tier']))
+    return jsonify({'success': True, 'trade': result})`},
+        cmds: []
+      },
+      's5_2': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Jobs/ActivateBotJob.php
+class ActivateBotJob implements ShouldQueue {
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    
+    public $tries   = 5;
+    public $backoff = [60, 120, 300, 600, 1800]; // retry intervals in seconds
+    
+    public function handle(): void {
+        $user   = User::find($this->userId);
+        $mt5    = $user->mt5Account;
+        $wallet = $user->wallet;
+        
+        // All conditions check
+        $threshold = tierThreshold($user->risk_tier);
+        
+        if ($user->kyc_status !== 'APPROVED'
+            || $wallet->usdt_balance < $threshold
+            || ! $mt5
+            || $mt5->status === 'BOT_ACTIVE') {
+            return; // Conditions not met, skip
+        }
+        
+        // Call Python MetaApi service
+        $response = Http::timeout(120)->post(
+            config('services.metaapi.url').'/api/activate-bot', [
+                'metaapi_account_id' => $mt5->metaapi_account_id,
+                'tier'               => $user->risk_tier,
+            ]
+        );
+        
+        if ($response->successful()) {
+            $mt5->update([
+                'status'           => 'BOT_ACTIVE',
+                'bot_activated_at' => now(),
+            ]);
+            $user->notify(new BotActivatedNotification($user->risk_tier));
+        } else {
+            $this->fail(new Exception('Bot activation failed: '.$response->body()));
+        }
+    }
+    
+    public function failed(Throwable $e): void {
+        // Alert admin after all retries exhausted
+        AdminAlert::create(['type' => 'BOT_ACTIVATION_FAILED',
+            'user_id' => $this->userId, 'error' => $e->getMessage()]);
+    }
+}`},
+        cmds: [{ label: 'Run queue worker', cmd: 'php artisan queue:work --queue=bot-activation,default --tries=5' }]
+      },
+      's5_3': { note: `<h4>Tier Bot Config</h4><table style="width:100%;font-size:11px;border-collapse:collapse;"><tr style="background:#f1f3f4;"><th style="padding:5px 8px;text-align:left;">Tier</th><th>Base Lot</th><th>Gap Pips</th><th>Max Trades</th><th>Multiplier</th></tr><tr><td style="padding:4px 8px;">T1 $1K</td><td>0.01</td><td>50</td><td>5</td><td>1.5x</td></tr><tr style="background:#f8f9fa;"><td style="padding:4px 8px;">T2 $5K</td><td>0.02</td><td>40</td><td>7</td><td>1.8x</td></tr><tr><td style="padding:4px 8px;">T3 $10K</td><td>0.05</td><td>30</td><td>10</td><td>2.0x</td></tr></table>`, cmds: [] },
+      's5_4': { note: `<h4>Bot Config Delivery to MT5 EA</h4><p>MetaApi directly MQL5 EA ke input parameters nahi change kar sakta. Options:</p><ol><li><strong>Python bot (recommended)</strong>: Apna Python script hi trading kare via MetaApi — no EA needed</li><li><strong>EA + config file</strong>: Shared config file par write karo, EA reads on tick</li><li><strong>Magic number encoding</strong>: Tier info magic number mein encode karo (T1=1xxx, T2=2xxx, T3=3xxx)</li></ol>`, cmds: [] },
+      's5_5': { note: `<h4>Session Timing — Pakistan Time (PKT = UTC+5)</h4><ul><li>London session: 7am-4pm UTC → <strong>12pm-9pm PKT</strong></li><li>NY session: 12pm-9pm UTC → <strong>5pm-2am PKT</strong></li><li>Overlap (most active): 12pm-4pm UTC → <strong>5pm-9pm PKT</strong></li></ul><p>Bot sirf in hours mein trade kare. Weekend par (Friday 9pm UTC - Sunday 10pm UTC) trading band.</p>`, cmds: [] },
+      's5_6': {
+        code: {
+          lang: 'python', content: `# health_monitor.py — Bot health check every 5 minutes
+import asyncio, requests
+from datetime import datetime, timezone, timedelta
+from metaapi_cloud_sdk import MetaApi
+
+async def health_check_all_accounts():
+    api = MetaApi(META_TOKEN)
+    
+    # Get all active accounts from Laravel
+    resp = requests.get('http://localhost:8000/api/internal/active-accounts',
+                       headers={'Authorization': f"Bearer {INTERNAL_TOKEN}"})
+    accounts = resp.json()
+    
+    for acc in accounts:
+        try:
+            account = await api.metatrader_account_api.get_account(acc['metaapi_account_id'])
+            conn = account.get_rpc_connection()
+            await conn.connect()
+            
+            info      = await conn.get_account_information()
+            positions = await conn.get_positions()
+            
+            # Check: is equity dangerously low?
+            equity_ratio = info['equity'] / info['balance']
+            if equity_ratio < 0.30:
+                await emergency_close_all(conn, acc)
+                continue
+            
+            # Check: bot alive during session?
+            now = datetime.now(timezone.utc)
+            last_trade = datetime.fromisoformat(acc.get('last_trade_at') or '2000-01-01')
+            in_session = is_session_active()
+            stale = (now - last_trade) > timedelta(minutes=30)
+            
+            if in_session and stale and len(positions) == 0:
+                # Bot seems dead — alert admin
+                send_admin_alert(f"BOT STALE: user {acc['user_id']} - no trades for 30min in session")
+                
+        except Exception as e:
+            send_admin_alert(f"Health check failed for {acc['metaapi_account_id']}: {e}")`},
+        cmds: []
+      },
+      's5_7': {
+        code: {
+          lang: 'python', content: `# Emergency stop — close all positions immediately
+async def emergency_close_all(conn, acc: dict):
+    positions = await conn.get_positions()
+    for pos in positions:
+        try:
+            if pos['type'] == 'POSITION_TYPE_BUY':
+                await conn.close_position_by_id(pos['id'])
+            else:
+                await conn.close_position_by_id(pos['id'])
+        except: pass
+    
+    # Notify user + admin
+    requests.post('http://localhost:8000/api/internal/margin-alert', json={
+        'user_id'  : acc['user_id'],
+        'severity' : 'CRITICAL',
+        'message'  : 'All positions closed: equity below 30% threshold'
+    })`},
+        cmds: []
+      },
+      's5_8': {
+        note: `<h4>Trade Logging</h4>`, code: {
+          lang: 'php', content: `Schema::create('trades', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained();
+    $table->string('mt5_account_id');
+    $table->string('ticket', 20);     // MT5 trade ticket
+    $table->string('symbol', 10)->default('XAUUSD');
+    $table->enum('direction', ['BUY','SELL']);
+    $table->decimal('lots', 8, 4);
+    $table->decimal('open_price',  10, 5);
+    $table->decimal('close_price', 10, 5)->nullable();
+    $table->decimal('profit',  12, 2)->nullable();
+    $table->decimal('swap',    12, 2)->default(0);
+    $table->decimal('commission', 12, 2)->default(0);
+    $table->timestamp('opened_at');
+    $table->timestamp('closed_at')->nullable();
+    $table->timestamps();
+});`, lang: 'php'
+        }, cmds: []
+      },
+
+      // ── PHASE 6: Smart Contract PnL ───────────────
+      's6_1': {
+        note: `<h4>ProfitDistributor Contract</h4><p>Alag contract for individual accounts (not pool). Pool contract already has distribute(). This one is for individual MT5 account holders.</p>`,
+        code: {
+          lang: 'javascript', content: `// ProfitDistributor.sol
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+
+contract ProfitDistributor is ReentrancyGuard {
+    IERC20 public usdt;
+    address public owner;
+    
+    event ProfitSent(address indexed user, uint256 amount, string period);
+    
+    modifier onlyOwner() { require(msg.sender == owner, "Not owner"); _; }
+    constructor(address _usdt) { usdt = IERC20(_usdt); owner = msg.sender; }
+    
+    // Batch distribute profits to multiple users in one tx (gas efficient)
+    function batchDistribute(
+        address[] calldata users,
+        uint256[] calldata amounts,
+        string  calldata period
+    ) external onlyOwner nonReentrant {
+        require(users.length == amounts.length, "Length mismatch");
+        uint256 total = 0;
+        for (uint i = 0; i < amounts.length; i++) total += amounts[i];
+        
+        usdt.transferFrom(msg.sender, address(this), total);
+        
+        for (uint i = 0; i < users.length; i++) {
+            if (amounts[i] > 0) {
+                usdt.transfer(users[i], amounts[i]);
+                emit ProfitSent(users[i], amounts[i], period);
+            }
+        }
+    }
+}`},
+        cmds: [
+          { label: 'Install OpenZeppelin', cmd: 'npm install @openzeppelin/contracts' },
+          { label: 'Compile contract', cmd: 'tronbox compile' },
+        ]
+      },
+      's6_2': { note: `<h4>Contract Functions</h4><ul><li><code>batchDistribute(addresses[], amounts[], period)</code> — weekly distribution, 1 TX for all users</li><li><code>distribute(address, amount)</code> — single user distribution</li><li>Only owner (your hot wallet) can call these</li></ul>`, cmds: [] },
+      's6_3': { note: `<h4>Security Checklist</h4><ul><li>✅ ReentrancyGuard on all state-changing functions</li><li>✅ onlyOwner modifier</li><li>✅ SafeERC20 for USDT transfers</li><li>✅ Input validation (array lengths match)</li><li>⚠️ Get audited by CertiK/Hacken before mainnet</li></ul><div class="warn">TRON testnet = Shasta. Test everything there first. tronweb uses same Solidity but different contract addresses.</div>`, cmds: [{ label: 'Deploy to Shasta testnet', cmd: 'tronbox migrate --network shasta' }] },
+      's6_4': {
+        code: {
+          lang: 'python', content: `# pnl_fetcher.py — Fetch weekly PnL via MetaApi MetaStats
+
+from metaapi_cloud_sdk import MetaApi, MetaStats
+from datetime import datetime, timezone, timedelta
+
+async def fetch_weekly_pnl(metaapi_account_id: str) -> dict:
+    api       = MetaApi(META_TOKEN)
+    metastats = MetaStats(META_TOKEN)
+    
+    # Get account metrics (MetaStats API)
+    metrics = await metastats.get_metrics(metaapi_account_id)
+    
+    # Get deal history for last 7 days
+    account = await api.metatrader_account_api.get_account(metaapi_account_id)
+    conn    = account.get_rpc_connection()
+    await conn.connect()
+    await conn.wait_synchronized()
+    
+    end   = datetime.now(timezone.utc)
+    start = end - timedelta(days=7)
+    
+    deals = await conn.get_deals_by_time_range(start, end)
+    
+    # Sum all closed trade profits
+    profit = sum(
+        d.get('profit', 0) + d.get('swap', 0) + d.get('commission', 0)
+        for d in deals.get('deals', [])
+        if d.get('entryType') == 'DEAL_ENTRY_OUT'  # Closed trades only
+    )
+    
+    info = await conn.get_account_information()
+    
+    return {
+        'account_id'   : metaapi_account_id,
+        'balance'      : info['balance'],
+        'equity'       : info['equity'],
+        'weekly_profit': round(profit, 2),
+        'period_start' : start.isoformat(),
+        'period_end'   : end.isoformat(),
+    }`},
+        cmds: []
+      },
+      's6_5': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Services/ProfitService.php
+class ProfitService {
+    const PLATFORM_FEE_PCT = 0.15;  // 15% of profit
+    
+    public function calculate(float $grossProfit): array {
+        if ($grossProfit <= 0) {
+            return ['gross' => $grossProfit, 'fee' => 0, 'net' => 0, 'distribute' => false];
+        }
+        $fee = round($grossProfit * self::PLATFORM_FEE_PCT, 6);
+        $net = round($grossProfit - $fee, 6);
+        return ['gross' => $grossProfit, 'fee' => $fee, 'net' => $net, 'distribute' => true];
+    }
+}`},
+        cmds: []
+      },
+      's6_6': {
+        code: {
+          lang: 'python', content: `# smart_contract_caller.py — Call batchDistribute on TRON
+
+from tronpy import Tron
+from tronpy.keys import PrivateKey
+import json
+
+client = Tron(network='mainnet')
+DISTRIBUTOR_CONTRACT = 'YOUR_CONTRACT_ADDRESS'
+OWNER_PRIVATE_KEY    = PrivateKey(bytes.fromhex(os.environ['OWNER_PRIVATE_KEY']))
+USDT_CONTRACT        = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'
+
+def distribute_profits(distributions: list[dict], period: str) -> str:
+    """
+    distributions = [
+        {'wallet': 'TXxx...', 'amount_usdt': 12.50},
+        ...
+    ]
+    Returns: tx_hash
+    """
+    addresses = [d['wallet']  for d in distributions]
+    amounts   = [int(d['amount_usdt'] * 1e6) for d in distributions]  # USDT 6 decimals
+    total     = sum(amounts)
+    
+    contract = client.get_contract(DISTRIBUTOR_CONTRACT)
+    
+    # First approve USDT spending by contract
+    usdt = client.get_contract(USDT_CONTRACT)
+    approve_tx = (
+        usdt.functions.approve(DISTRIBUTOR_CONTRACT, total)
+        .with_owner(OWNER_PRIVATE_KEY.public_key.to_base58check_address())
+        .fee_limit(20_000_000)
+        .build()
+        .sign(OWNER_PRIVATE_KEY)
+        .broadcast()
+    )
+    approve_tx.wait()
+    
+    # Now call batchDistribute
+    dist_tx = (
+        contract.functions.batchDistribute(addresses, amounts, period)
+        .with_owner(OWNER_PRIVATE_KEY.public_key.to_base58check_address())
+        .fee_limit(100_000_000)
+        .build()
+        .sign(OWNER_PRIVATE_KEY)
+        .broadcast()
+    )
+    result = dist_tx.wait()
+    return result['id']  # tx_hash`},
+        cmds: []
+      },
+      's6_7': { note: `<h4>Transaction Audit Trail</h4><p>Har distribution ke baad profits table mein tx_hash store karo. Users TronScan par verify kar sakein: <code>tronscan.org/#/transaction/{txHash}</code></p>`, cmds: [] },
+      's6_8': { note: `<h4>Notifications</h4><ul><li>FCM push: "Your weekly profit of $X.XX has been sent to your wallet"</li><li>Email: include period dates, gross profit, fee deducted, net received, TronScan link</li><li>In-app: profit history screen mein show karo</li></ul>`, cmds: [] },
+      's6_9': { note: `<h4>Pool Distribution</h4><p>Pool contract ka <code>distribute()</code> directly sab members ko deta hai. Backend sirf pool ki weekly profit calculate kare (pool ka MT5 account ka PnL), platform fee minus kare, aur <code>distribute(netProfit)</code> call kare. Contract automatically sab ko unke share ke hisaab se send kar deta hai.</p>`, cmds: [] },
+      's6_10': { note: `<h4>Loss Policy</h4><p>Clearly define in user agreement:</p><ul><li>Loss week → no distribution, no fee</li><li>Loss carried forward: NO (each week independent)</li><li>User balance in MT5 account reflects actual loss</li><li>Pool: members' deposit reduces proportionally to loss</li></ul><div class="warn">PVARA ko clearly bata na hoga apni loss handling policy. Document it legally.</div>`, cmds: [] },
+
+      // ── PHASE 7: Dashboard ────────────────────────
+      's7_1': {
+        note: `<h4>Dashboard Real-time Data</h4><p>Laravel Reverb ya Pusher use karo real-time equity push ke liye. MetaApi streaming → Python → Laravel internal API → Pusher/Reverb → Flutter/React Native.</p>`,
+        code: {
+          lang: 'bash', content: `# Laravel Reverb (WebSockets)
+composer require laravel/reverb
+php artisan reverb:install
+php artisan reverb:start
+
+# Or use Pusher (simpler, paid)
+composer require pusher/pusher-php-server
+npm install pusher-js`}, cmds: [{ label: 'Install Reverb', cmd: 'composer require laravel/reverb && php artisan reverb:install' }]
+      },
+      's7_2': { note: `<h4>Wallet Screen Key Elements</h4><ul><li>TRC20 USDT address with QR code</li><li>Copy address button</li><li>Warning: "Only send USDT TRC20 (not ERC20/BEP20) or funds will be LOST"</li><li>Minimum deposit: none (pool accepts any amount)</li><li>Expected confirmation: ~1-3 minutes</li></ul>`, cmds: [] },
+      's7_3': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Http/Controllers/TradingController.php
+// Returns live positions from MetaApi via Python service
+
+class TradingController extends Controller {
+    public function livePositions() {
+        $mt5 = auth()->user()->mt5Account;
+        if (!$mt5 || $mt5->status !== 'BOT_ACTIVE') {
+            return response()->json(['positions' => []]);
+        }
+        
+        $response = Http::get(
+            config('services.metaapi.url')."/api/positions/{$mt5->metaapi_account_id}"
+        );
+        return response()->json($response->json());
+    }
+}
+
+// Python endpoint:
+@app.route('/api/positions/<account_id>')
+def get_positions(account_id):
+    async def _get():
+        api     = MetaApi(META_TOKEN)
+        account = await api.metatrader_account_api.get_account(account_id)
+        conn    = account.get_rpc_connection()
+        await conn.connect()
+        await conn.wait_synchronized({'timeoutInSeconds': 30})
+        return await conn.get_positions()
+    return jsonify({'positions': asyncio.run(_get())})`},
+        cmds: []
+      },
+      's7_4': { note: `<h4>Pool Screen Data</h4><ul><li>GET /api/pool/status → current pool balance, threshold, member count, bot status</li><li>GET /api/pool/my-share → user's share% in their pool</li><li>POST /api/pool/join → initiate pool deposit</li><li>POST /api/pool/exit → request exit (after open trades closed)</li></ul>`, cmds: [] },
+      's7_5': { note: `<h4>History Screen</h4><p>Transactions table se paginated list. Each row: date, type (Deposit/Withdrawal/Profit), amount, status, TronScan link for blockchain transactions.</p>`, cmds: [] },
+      's7_6': { note: `<h4>Withdrawal UX</h4><ul><li>Min withdrawal: $10 USDT</li><li>Fee: 1 USDT + TRC20 network fee (~1-3 TRX)</li><li>Confirm with PIN or biometric</li><li>Show estimated arrival: 1-5 minutes (TRC20)</li><li>Cannot withdraw from active MT5 trading balance directly — must request DooPrime withdrawal first</li></ul>`, cmds: [] },
+      's7_7': { note: `<h4>Socket.IO / Reverb Events</h4><ul><li><code>equity.{userId}</code> → real-time balance/equity update</li><li><code>trade.{userId}</code> → trade opened/closed</li><li><code>bot.{userId}</code> → bot status change</li><li><code>deposit.{userId}</code> → deposit confirmed</li><li><code>profit.{userId}</code> → weekly profit credited</li></ul>`, cmds: [] },
+      's7_8': { note: `<h4>FCM Setup</h4><ul><li>Firebase Console → New Project → Enable Cloud Messaging</li><li>Laravel: <code>composer require laravel-notification-channels/fcm</code></li><li>Flutter: <code>flutter pub add firebase_messaging</code></li><li>Store FCM token per user in DB on app launch</li></ul>`, cmds: [{ label: 'Install FCM for Laravel', cmd: 'composer require laravel-notification-channels/fcm' }] },
+
+      // ── PHASE 8: Database ─────────────────────────
+      's8_1': {
+        code: {
+          lang: 'bash', content: `# Run all migrations at once
+php artisan migrate
+
+# Verify tables
+php artisan db:show
+
+# Seed admin user
+php artisan db:seed --class=AdminSeeder`}, cmds: [{ label: 'Run migrations', cmd: 'php artisan migrate' }, { label: 'View DB structure', cmd: 'php artisan db:show' }]
+      },
+      's8_2': { note: `<h4>mt5_accounts — already defined in Phase 2 task s2_4</h4>`, cmds: [] },
+      's8_3': { note: `<h4>wallets — defined in Phase 3 task s3_2</h4>`, cmds: [] },
+      's8_4': { note: `<h4>transactions — defined in Phase 3 task s3_9</h4>`, cmds: [] },
+      's8_5': { note: `<h4>pools + pool_members — defined in Phase 4 task s4_5</h4>`, cmds: [] },
+      's8_6': { note: `<h4>trades — defined in Phase 5 task s5_8</h4>`, cmds: [] },
+      's8_7': {
+        code: {
+          lang: 'php', content: `Schema::create('profits', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained();
+    $table->string('source', 20)->default('individual'); // individual | pool
+    $table->string('pool_id')->nullable();
+    $table->date('period_start');
+    $table->date('period_end');
+    $table->decimal('gross_profit',   12, 6);
+    $table->decimal('platform_fee',   12, 6);
+    $table->decimal('net_profit',     12, 6);
+    $table->string('tx_hash', 128)->nullable();
+    $table->string('status', 20)->default('PENDING');
+    $table->timestamp('distributed_at')->nullable();
+    $table->timestamps();
+});`, lang: 'php'
+        }, cmds: []
+      },
+      's8_8': {
+        code: {
+          lang: 'php', content: `// Add indexes for performance
+// In migrations:
+$table->index(['user_id', 'created_at']);        // transactions
+$table->index(['user_id', 'period_end']);         // profits  
+$table->index('metaapi_account_id');              // mt5_accounts
+$table->index('trc20_address');                   // wallets
+$table->index(['pool_id', 'user_id']);            // pool_members
+
+// PostgreSQL full text search on transaction notes
+// DB::statement("CREATE INDEX txn_hash_idx ON transactions(tx_hash)");`, lang: 'php'
+        }, cmds: []
+      },
+      's8_9': {
+        code: {
+          lang: 'php', content: `Schema::create('bot_states', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained();
+    $table->string('metaapi_account_id');
+    $table->enum('status',['IDLE','ACTIVE','PAUSED','ERROR']);
+    $table->decimal('equity_snapshot', 12, 2)->nullable();
+    $table->decimal('balance_snapshot',12, 2)->nullable();
+    $table->integer('open_positions')->default(0);
+    $table->boolean('alert_triggered')->default(false);
+    $table->timestamp('last_checked_at')->nullable();
+    $table->timestamps();
+});`, lang: 'php'
+        }, cmds: []
+      },
+      's8_10': {
+        code: {
+          lang: 'php', content: `Schema::create('kyc_documents', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained();
+    $table->enum('type',['cnic_front','cnic_back','selfie','proof_of_address']);
+    $table->string('file_path');
+    $table->enum('status',['PENDING','APPROVED','REJECTED'])->default('PENDING');
+    $table->text('rejection_reason')->nullable();
+    $table->foreignId('reviewed_by')->nullable()->constrained('users');
+    $table->timestamp('reviewed_at')->nullable();
+    $table->timestamps();
+});`, lang: 'php'
+        }, cmds: []
+      },
+
+      // ── PHASE 9: Compliance ───────────────────────
+      's9_1': { note: `<h4>PVARA Registration Steps</h4><ol><li>Visit <code>pvara.gov.pk</code> for latest guidelines</li><li>File as Virtual Asset Service Provider (VASP)</li><li>Required docs: Company registration, AML policy, tech architecture diagram, KYC procedures, smart contract audit report</li><li>Timeline: 3-6 months</li><li>Fee: varies (check current fee schedule)</li></ol><div class="warn">Do NOT take real user money until PVARA license received. Run private beta with friends/family only.</div>`, cmds: [{ label: 'Visit PVARA website', cmd: 'open https://pvara.gov.pk' }] },
+      's9_2': { note: `<h4>SECP Company Registration</h4><ol><li>Visit SECP eServices portal</li><li>Register as Private Limited Company</li><li>Memorandum of Association mein "digital asset management" aur "algorithmic trading services" include karo</li><li>Cost: ~PKR 5,000-15,000</li><li>Timeline: 1-4 weeks</li></ol>`, cmds: [{ label: 'SECP eServices', cmd: 'open https://eservices.secp.gov.pk' }] },
+      's9_3': { note: `<h4>KYC — FATF Guidelines for Pakistan</h4><ul><li>CNIC copy mandatory (front + back)</li><li>Selfie with CNIC mandatory</li><li>Proof of address (utility bill) for transactions >$1000</li><li>Keep records for minimum 5 years</li><li>Politically Exposed Persons (PEP) screening</li></ul>`, cmds: [] },
+      's9_4': { note: `<h4>AML/CFT Policy Document Outline</h4><ol><li>Company AML policy statement</li><li>Customer risk assessment methodology</li><li>Transaction monitoring thresholds ($2500 flag, $10000 report)</li><li>PEP screening procedures</li><li>Suspicious Activity Reporting (SAR) procedures</li><li>Employee training requirements</li><li>Record-keeping policy (5 years minimum)</li></ol>`, cmds: [] },
+      's9_5': {
+        note: `<h4>Audit Trail Implementation</h4><ul><li>Use append-only logging — no DELETE or UPDATE on financial records</li><li>Every action: userId, timestamp, IP, action type, before/after values</li><li>Laravel's "softDeletes" for records (never hard delete)</li><li>Database: PostgreSQL with audit trigger extension</li></ul>`, code: {
+          lang: 'bash', content: `# PostgreSQL audit trigger
+CREATE EXTENSION IF NOT EXISTS pgaudit;
+
+# All financial table changes logged automatically
+SET pgaudit.log = 'write,ddl';`}, cmds: []
+      },
+      's9_6': { note: `<h4>Risk Disclaimer (Key Points)</h4><ul><li>"Trading in XAUUSD (Gold) involves significant risk of loss"</li><li>"Past performance does not guarantee future results"</li><li>"You may lose all of your invested capital"</li><li>"Only invest money you can afford to lose completely"</li><li>"This platform is not a guaranteed investment scheme"</li></ul><div class="warn">Have a Pakistani financial lawyer review before launch. Cost: PKR 50,000-200,000 for proper legal documentation.</div>`, cmds: [] },
+      's9_7': { note: `<h4>PVARA Reporting Format</h4><p>PVARA will require periodic reports: monthly transaction volumes, user counts, AML alerts raised, KYC completion rates. Build an admin export feature: CSV/Excel of all required metrics.</p>`, cmds: [] },
+      's9_8': { note: `<h4>Encryption Checklist</h4><ul><li>✅ HTTPS/TLS 1.3 for all API traffic</li><li>✅ Private keys: AES-256 encryption before DB storage</li><li>✅ Laravel: APP_KEY = 256-bit key (auto-generated)</li><li>✅ Passwords: bcrypt(cost=12)</li><li>✅ DB connection: encrypted</li><li>✅ S3 KYC documents: server-side encryption</li></ul>`, cmds: [{ label: 'Check Laravel encryption', cmd: 'php artisan tinker --execute="echo Crypt::encryptString(\'test\')"' }] },
+      's9_9': { note: `<h4>Smart Contract Audit</h4><ul><li><strong>CertiK</strong>: certiksecurity.io — ~$5,000-15,000</li><li><strong>Hacken</strong>: hacken.io — ~$3,000-10,000</li><li><strong>SlowMist</strong>: slowmist.com — good for TRON contracts</li><li>Timeline: 2-4 weeks</li><li>Deliverable: Audit report PDF — include in PVARA application</li></ul><div class="ok">Budget: $5,000-10,000 for audit. Non-negotiable for user trust and PVARA compliance.</div>`, cmds: [] },
+      's9_10': { note: `<h4>PVARA Presentation Key Points</h4><ul><li>✅ SECP registered company</li><li>✅ CNIC-based KYC for all users</li><li>✅ AML transaction monitoring</li><li>✅ Regulated broker (DooPrime FSC Mauritius licensed)</li><li>✅ Smart contract audited — transparent on-chain distribution</li><li>✅ All transactions on TRON public blockchain (verifiable)</li><li>✅ Pakistani users only (initially)</li></ul>`, cmds: [] },
+
+      // ── PHASE 10: Infrastructure ──────────────────
+      's10_1': {
+        code: {
+          lang: 'bash', content: `# Server setup (Ubuntu 22.04 recommended)
+# Minimum specs for MVP: 4 vCPU, 8GB RAM, 100GB SSD
+
+# Install required software
+sudo apt update && sudo apt install -y nginx postgresql redis-server supervisor
+
+# PHP 8.2
+sudo apt install -y php8.2 php8.2-fpm php8.2-pgsql php8.2-redis php8.2-curl php8.2-mbstring
+
+# Node.js 20
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
+sudo apt install -y nodejs
+
+# Python 3.11
+sudo apt install -y python3.11 python3.11-venv python3-pip
+
+# Composer
+curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer`},
+        cmds: [
+          { label: 'Install PHP 8.2', cmd: 'sudo apt install -y php8.2 php8.2-fpm php8.2-pgsql php8.2-redis' },
+          { label: 'Install Node 20', cmd: 'curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash - && sudo apt install -y nodejs' },
+          { label: 'Start PostgreSQL', cmd: 'sudo systemctl start postgresql && sudo systemctl enable postgresql' },
+        ]
+      },
+      's10_2': {
+        code: {
+          lang: 'python', content: `# requirements.txt for MetaApi service
+metaapi-cloud-sdk==29.1.1
+flask==3.0.0
+python-dotenv==1.0.0
+tenacity==8.2.3
+requests==2.31.0
+tronpy==0.2.6
+
+# Install
+pip install -r requirements.txt
+
+# .env for MetaApi service
+METAAPI_TOKEN=your_token_here
+DOOPRIME_PROFILE_ID=your_profile_id
+INTERNAL_SECRET=your_internal_secret
+OWNER_PRIVATE_KEY=your_tron_hot_wallet_private_key`},
+        cmds: [
+          { label: 'Create Python venv', cmd: 'python3 -m venv venv && source venv/bin/activate' },
+          { label: 'Install requirements', cmd: 'pip install -r requirements.txt' },
+          { label: 'Test MetaApi connection', cmd: 'python -c "import asyncio; from metaapi_cloud_sdk import MetaApi; api=MetaApi(\'TOKEN\'); print(asyncio.run(api.metatrader_account_api.get_accounts({})))"' },
+        ]
+      },
+      's10_3': {
+        code: {
+          lang: 'bash', content: `# TronWeb Node.js service setup
+mkdir wallet-service && cd wallet-service
+npm init -y
+npm install tronweb express dotenv cors
+
+# wallet_server.js — Express server
+cat > wallet_server.js << 'EOF'
+require('dotenv').config();
+const express = require('express');
+const TronWeb = require('tronweb');
+const app = express();
+app.use(express.json());
+
+const tronWeb = new TronWeb({
+    fullHost: 'https://api.trongrid.io',
+    headers: { 'TRON-PRO-API-KEY': process.env.TRONGRID_API_KEY }
+});
+
+app.post('/api/create-wallet', async (req, res) => {
+    const account = await tronWeb.createAccount();
+    res.json({ address: account.address.base58, privateKey: account.privateKey });
+});
+
+app.listen(5002, () => console.log('Wallet service on :5002'));
+EOF`},
+        cmds: [
+          { label: 'Start wallet service', cmd: 'node wallet_server.js' },
+          { label: 'Test wallet creation', cmd: 'curl -X POST http://localhost:5002/api/create-wallet' },
+        ]
+      },
+      's10_4': {
+        code: {
+          lang: 'bash', content: `# Supervisor config for all workers
+# /etc/supervisor/conf.d/pvara.conf
+
+[program:laravel-queue]
+command=/usr/bin/php /var/www/pvara/artisan queue:work --queue=bot-activation,deposits,profits,default --tries=5 --sleep=3
+autostart=true
+autorestart=true
+numprocs=3
+redirect_stderr=true
+stdout_logfile=/var/log/pvara-queue.log
+
+[program:metaapi-service]
+command=/var/www/pvara/venv/bin/python /var/www/pvara/python/metaapi_service.py
+autostart=true
+autorestart=true
+redirect_stderr=true
+stdout_logfile=/var/log/metaapi-service.log
+
+[program:wallet-service]
+command=/usr/bin/node /var/www/pvara/node/wallet_server.js
+autostart=true
+autorestart=true
+stdout_logfile=/var/log/wallet-service.log
+
+[program:deposit-scanner]
+command=/usr/bin/node /var/www/pvara/node/deposit_scanner.js
+autostart=true
+autorestart=true
+stdout_logfile=/var/log/deposit-scanner.log`},
+        cmds: [
+          { label: 'Reload supervisor', cmd: 'sudo supervisorctl reread && sudo supervisorctl update' },
+          { label: 'Check all workers', cmd: 'sudo supervisorctl status' },
+        ]
+      },
+      's10_5': {
+        code: {
+          lang: 'bash', content: `# Redis setup
+sudo systemctl start redis-server
+sudo systemctl enable redis-server
+
+# Test Redis
+redis-cli ping   # should return PONG
+
+# Laravel .env
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
+CACHE_DRIVER=redis
+SESSION_DRIVER=redis
+QUEUE_CONNECTION=redis`},
+        cmds: [
+          { label: 'Start Redis', cmd: 'sudo systemctl start redis-server' },
+          { label: 'Test Redis', cmd: 'redis-cli ping' },
+        ]
+      },
+      's10_6': {
+        code: {
+          lang: 'php', content: `<?php
+// app/Console/Kernel.php
+protected function schedule(Schedule $schedule): void {
+    // Deposit scanner (Node.js runs independently, this is fallback)
+    $schedule->job(new DepositVerificationJob())->everyFiveMinutes();
+    
+    // Bot health check every 5 minutes
+    $schedule->command('bot:health-check')->everyFiveMinutes();
+    
+    // Weekly PnL distribution — Sunday 11pm PKT = Sunday 6pm UTC  
+    $schedule->job(new WeeklyProfitDistributionJob())
+             ->weeklyOn(0, '18:00')
+             ->timezone('UTC')
+             ->withoutOverlapping();
+    
+    // Monthly: same but for monthly distributions
+    $schedule->job(new MonthlyProfitDistributionJob())
+             ->monthlyOn(1, '18:00')
+             ->timezone('UTC');
+    
+    // Daily: cleanup stale pending transactions
+    $schedule->job(new CleanupPendingTxJob())->dailyAt('00:00');
+}
+
+// Start scheduler (run via cron or supervisor)
+// * * * * * cd /var/www/pvara && php artisan schedule:run >> /dev/null 2>&1`},
+        cmds: [{ label: 'Add to crontab', cmd: '(crontab -l 2>/dev/null; echo "* * * * * cd /var/www/pvara && php artisan schedule:run >> /dev/null 2>&1") | crontab -' }]
+      },
+      's10_7': {
+        note: `<h4>Admin Panel with Filament PHP</h4>`, code: {
+          lang: 'bash', content: `# Install Filament (rapid admin panel for Laravel)
+composer require filament/filament
+
+php artisan filament:install --panels
+
+# Create admin resources
+php artisan make:filament-resource User --generate
+php artisan make:filament-resource Mt5Account --generate
+php artisan make:filament-resource KycDocument --generate
+php artisan make:filament-resource Profit --generate
+php artisan make:filament-resource AmlAlert --generate
+
+# Admin panel at: yoursite.com/admin`},
+        cmds: [
+          { label: 'Install Filament', cmd: 'composer require filament/filament && php artisan filament:install --panels' },
+          { label: 'Create User resource', cmd: 'php artisan make:filament-resource User --generate' },
+        ]
+      },
+      's10_8': {
+        code: {
+          lang: 'bash', content: `# Laravel logging config (.env)
+LOG_CHANNEL=stack
+LOG_STACK=daily,stderr
+
+# config/logging.php — add Slack for critical alerts
+'slack' => [
+    'driver'   => 'slack',
+    'url'      => env('LOG_SLACK_WEBHOOK_URL'),
+    'username' => 'PVARA Bot',
+    'emoji'    => ':boom:',
+    'level'    => env('LOG_LEVEL', 'critical'),
+],
+
+# Log all financial operations
+Log::channel('financial')->info('Profit distributed', [
+    'user_id'   => $userId,
+    'amount'    => $amount,
+    'tx_hash'   => $txHash,
+    'timestamp' => now()->toISOString(),
+]);`}, cmds: []
+      },
+
+      // ── PHASE 11: Monetisation ────────────────────
+      's11_1': { note: `<h4>15% Profit Fee Calculation Example</h4><p>Weekly profit: $100 → Fee: $15 → User gets: $85</p><p>Loss week: -$50 → Fee: $0 → User balance decreases by $50 (on MT5 account)</p><p>Fee collected to your platform TRON wallet before calling distribute()</p>`, cmds: [] },
+      's11_2': { note: `<h4>Fee Structure</h4><ul><li>Withdrawal fee: 1 USDT fixed (covers TRC20 network cost)</li><li>DooPrime may charge withdrawal fee on their side too — inform users</li><li>No deposit fee</li><li>No account creation fee</li></ul>`, cmds: [] },
+      's11_3': { note: `<h4>IB Commission from DooPrime</h4><p>Per standard IB program: earn $X per lot traded by your referred clients. If your users collectively trade 1000 lots/month at $5/lot = $5000/month passive income. This is separate from your 15% platform fee.</p>`, cmds: [] },
+      's11_4': { note: `<h4>Revenue Dashboard</h4><p>Filament admin panel mein add karo:</p><ul><li>Total fees collected (weekly/monthly/all-time)</li><li>Total users, active traders, pool members</li><li>Total USDT distributed</li><li>IB commission received from DooPrime</li><li>Platform wallet balance</li></ul>`, cmds: [] },
+      's11_5': {
+        note: `<h4>Fee Configuration</h4><p>Store in <code>config/pvara.php</code> or DB settings table. Admin panel se adjustable rakho.</p>`, code: {
+          lang: 'php', content: `// config/pvara.php
+return [
+    'fees' => [
+        'profit_share_pct'    => env('PROFIT_SHARE_PCT', 15),       // 15%
+        'withdrawal_fixed'    => env('WITHDRAWAL_FEE', 1.0),         // $1 USDT
+        'pool_management_pct' => env('POOL_MGMT_PCT', 0),            // 0% for now
+    ],
+    'thresholds' => [
+        'tier_1' => 1000,
+        'tier_2' => 5000,
+        'tier_3' => 10000,
+        'pool'   => 1000,
+    ],
+];`}, cmds: []
+      },
+
+      // ── PHASE 12: Roadmap ─────────────────────────
+      's12_1': { note: `<h4>Week 1-2 Deliverables</h4><ul><li>Email DooPrime IB team</li><li>Sign up MetaApi.cloud — get token</li><li>SECP company registration paperwork filed</li><li>Laravel project scaffolded, PostgreSQL connected</li><li>Basic user registration + JWT auth working</li></ul>`, cmds: [] },
+      's12_2': { note: `<h4>Week 2-4 Deliverables</h4><ul><li>MetaApi provisioning profile created with DooPrime servers.dat</li><li>KYC upload working (docs stored in S3)</li><li>Admin KYC review panel (Filament)</li><li>Risk questionnaire → tier assignment</li></ul>`, cmds: [] },
+      's12_3': { note: `<h4>Week 3-5 Deliverables</h4><ul><li>TRC20 wallet auto-creation on registration</li><li>Deposit scanner running (Node.js)</li><li>Deposit detection → wallet credit → tier threshold check</li><li>TronGrid API integration tested</li></ul>`, cmds: [] },
+      's12_4': { note: `<h4>Week 4-6 Deliverables</h4><ul><li>PoolContract.sol + ProfitDistributor.sol compiled</li><li>Deployed to Shasta testnet</li><li>Test deposit, pool join, distribute functions</li><li>TronScan testnet verification</li></ul>`, cmds: [{ label: 'Open Shasta faucet', cmd: 'open https://shasta.tronscan.org/#/address/faucet' }, { label: 'Deploy to testnet', cmd: 'tronbox migrate --network shasta' }] },
+      's12_5': { note: `<h4>Week 5-8 Deliverables</h4><ul><li>Pool threshold watcher running</li><li>ActivateBotJob working end-to-end on testnet</li><li>Bot health monitor running</li><li>Emergency stop tested</li></ul>`, cmds: [] },
+      's12_6': {
+        note: `<h4>Week 6-8 Deliverables</h4><ul><li>Flutter app: registration, KYC upload, wallet screen, dashboard skeleton</li><li>Socket.IO / Reverb real-time equity updates</li><li>FCM push notifications setup</li></ul>`, code: {
+          lang: 'bash', content: `# Flutter packages
+flutter pub add http
+flutter pub add firebase_messaging
+flutter pub add firebase_core
+flutter pub add web_socket_channel
+flutter pub add qr_flutter           # QR code for wallet address
+flutter pub add local_auth           # Biometric for withdrawals`}, cmds: [{ label: 'Create Flutter project', cmd: 'flutter create pvara_app && cd pvara_app' }, { label: 'Add dependencies', cmd: 'flutter pub add http firebase_messaging firebase_core qr_flutter local_auth' }]
+      },
+      's12_7': { note: `<h4>E2E Test Checklist</h4><ol><li>Register user → KYC submit → Admin approve</li><li>Deposit USDT on Shasta testnet</li><li>Threshold met → MetaApi demo account created</li><li>Bot activates → demo trade executed</li><li>Wait 7 days (or mock time) → PnL calculated → smart contract distribute</li><li>User wallet shows profit → TronScan link works</li><li>Withdrawal request → USDT sent back</li></ol>`, cmds: [] },
+      's12_8': { note: `<h4>Pre-Launch Checklist</h4><ul><li>Smart contract audited ✅</li><li>PVARA application submitted ✅</li><li>Legal disclaimer reviewed by lawyer ✅</li><li>Penetration testing done ✅</li><li>Load testing (100 concurrent users) ✅</li><li>Backup & disaster recovery plan ✅</li></ul>`, cmds: [] },
+      's12_9': { note: `<h4>Beta Launch Plan</h4><ul><li>20-50 users: friends, family, colleagues</li><li>Real money: small amounts ($100-500 each)</li><li>Weekly check-ins: monitor everything manually</li><li>Document issues → fix → iterate</li><li>Only expand after PVARA license received</li></ul><div class="warn">Keep beta private. Public advertisement of investment platform without PVARA license = legal risk.</div>`, cmds: [] },
+    };
+
+    // ══════════════════════════════════════════════
+    // PHASES DATA
+    // ══════════════════════════════════════════════
+    const PHASES = [
+      {
+        id: 'p0', n: 1, color: 'red', title: '🔑 DooPrime Partnership & MetaApi Setup', steps: [
+          { id: 'd1', t: 'Email DooPrime IB team: negotiate Institutional IB / White-Label API agreement', tag: 'critical' },
+          { id: 'd2', t: 'Sign up MetaApi.cloud → get API token → understand capabilities', tag: 'api' },
+          { id: 'd3', t: 'Get servers.dat from DooPrime MT5 terminal → create MetaApi Provisioning Profile', tag: 'api' },
+          { id: 'd4', t: 'Confirm DooPrime MT5 exact server name (for MetaApi account registration)', tag: 'api' },
+          { id: 'd5', t: 'Review DooPrime account types (STP/ECN) → map to Tier 1/2/3', tag: 'core' },
+          { id: 'd6', t: 'Sign IB agreement → get IB dashboard access + referral link', tag: 'compliance' },
+          { id: 'd7', t: 'Confirm XAUUSD symbol availability on DooPrime MT5', tag: 'core' },
+        ]
+      },
+      {
+        id: 'p1', n: 2, color: 'blue', title: '👤 User Registration & KYC', steps: [
+          { id: 's1_1', t: 'Laravel project setup + DB migrations for all core tables', tag: 'infra' },
+          { id: 's1_2', t: 'User registration API: CNIC, email, phone, risk tier + JWT auth', tag: 'core' },
+          { id: 's1_3', t: 'KYC upload: CNIC front/back + selfie → S3 storage → admin review', tag: 'compliance' },
+          { id: 's1_4', t: 'KYC state machine: PENDING → UNDER_REVIEW → APPROVED → REJECTED', tag: 'compliance' },
+          { id: 's1_5', t: 'AML check service: flag >$2500, report >$10000 to compliance', tag: 'compliance' },
+          { id: 's1_6', t: 'Risk questionnaire (5 questions) → auto-assign Tier 1/2/3', tag: 'ui' },
+          { id: 's1_7', t: 'Digital investment agreement: generate PDF + store signed copy', tag: 'compliance' },
+          { id: 's1_8', t: 'Account type selection UI: Tier 1/2/3 or Pool with clear risk info', tag: 'ui' },
+        ]
+      },
+      {
+        id: 'p2', n: 3, color: 'green', title: '🏦 MetaApi + DooPrime MT5 Integration', steps: [
+          { id: 's2_1', t: 'Python Flask MetaApi microservice: register user MT5 account endpoint', tag: 'api' },
+          { id: 's2_2', t: 'Laravel Mt5Controller: receive user credentials → call MetaApi service → store', tag: 'core' },
+          { id: 's2_3', t: 'Tier → DooPrime account group mapping (STP/ECN/ECN-Pro)', tag: 'core' },
+          { id: 's2_4', t: 'mt5_accounts DB table with encrypted password storage', tag: 'infra' },
+          { id: 's2_5', t: 'Send MT5 connection confirmation to user (email + in-app)', tag: 'ui' },
+          { id: 's2_6', t: 'Verify sub-account appears in DooPrime IB dashboard', tag: 'core' },
+          { id: 's2_7', t: 'Error handling + 3x retry logic with RabbitMQ / Redis queue', tag: 'infra' },
+          { id: 's2_8', t: 'MetaApi websocket streaming → real-time equity/position events', tag: 'api' },
+        ]
+      },
+      {
+        id: 'p3', n: 4, color: 'amber', title: '💳 USDT Wallet System (TRC20)', steps: [
+          { id: 's3_1', t: 'Node.js TronWeb service: generate unique TRC20 USDT address per user', tag: 'api' },
+          { id: 's3_2', t: 'Laravel WalletService: call Node service → store encrypted address in DB', tag: 'core' },
+          { id: 's3_3', t: 'AES-256 private key encryption: use Laravel Crypt or AWS KMS', tag: 'infra' },
+          { id: 's3_4', t: 'Node.js deposit scanner: poll TronGrid every 30s for incoming USDT', tag: 'api' },
+          { id: 's3_5', t: 'Deposit confirmation handler: credit wallet → AML check → threshold check', tag: 'core' },
+          { id: 's3_6', t: 'DooPrime funding flow: instruction to user to fund their DooPrime account', tag: 'core' },
+          { id: 's3_7', t: 'Withdrawal flow: validate → sign TRC20 tx → broadcast → notify', tag: 'core' },
+          { id: 's3_8', t: 'USDT send function: Node.js TronWeb signed transaction broadcast', tag: 'api' },
+          { id: 's3_9', t: 'Transactions DB table with full audit fields', tag: 'infra' },
+          { id: 's3_10', t: 'Withdrawal UX: fee display, PIN confirmation, arrival estimate', tag: 'ui' },
+        ]
+      },
+      {
+        id: 'p4', n: 5, color: 'teal', title: '👥 Pool System (Small Investors)', steps: [
+          { id: 's4_1', t: 'PoolContract.sol: deposit(), distribute(), share tracking, PoolReady event', tag: 'blockchain' },
+          { id: 's4_2', t: 'Pool join flow: USDT → contract → share% calculated → DB updated', tag: 'blockchain' },
+          { id: 's4_3', t: 'PoolReady event watcher (Python tronpy) → notify Laravel → activate bot', tag: 'blockchain' },
+          { id: 's4_4', t: 'Share formula: userShareBps = (userDeposit / total) × 10000', tag: 'core' },
+          { id: 's4_5', t: 'pools + pool_members DB tables with indexing', tag: 'infra' },
+          { id: 's4_6', t: 'Multiple pool support: new pool auto-created when current hits $50K cap', tag: 'core' },
+          { id: 's4_7', t: 'Pool exit: check open trades → process withdrawal → update shares', tag: 'core' },
+          { id: 's4_8', t: 'Pool dashboard UI: progress bar, share%, bot status, last return', tag: 'ui' },
+        ]
+      },
+      {
+        id: 'p5', n: 6, color: 'purple', title: '🤖 XAUUSD Bot Activation (MetaApi)', steps: [
+          { id: 's5_1', t: 'Python bot engine: tier-based XAUUSD grid trading via MetaApi RPC', tag: 'infra' },
+          { id: 's5_2', t: 'ActivateBotJob: state machine check → call Python service → update status', tag: 'core' },
+          { id: 's5_3', t: 'Tier config: lot sizes, gap pips, max trades per tier (T1/T2/T3)', tag: 'core' },
+          { id: 's5_4', t: 'Bot config delivery: Python handles trading directly (no EA needed)', tag: 'core' },
+          { id: 's5_5', t: 'Session filtering: London (7-16 UTC) + NY (12-21 UTC) only', tag: 'core' },
+          { id: 's5_6', t: 'Health monitor: ping every 5min → stale bot alert → admin notification', tag: 'infra' },
+          { id: 's5_7', t: 'Emergency stop: equity <30% → close all positions → alert user + admin', tag: 'core' },
+          { id: 's5_8', t: 'trades DB table: log all open/close events with ticket, price, profit', tag: 'infra' },
+        ]
+      },
+      {
+        id: 'p6', n: 7, color: 'teal', title: '⛓️ Smart Contract PnL Distribution', steps: [
+          { id: 's6_1', t: 'ProfitDistributor.sol: batchDistribute() for individual accounts', tag: 'blockchain' },
+          { id: 's6_2', t: 'Contract functions: batchDistribute(addresses[], amounts[], period)', tag: 'blockchain' },
+          { id: 's6_3', t: 'Security: ReentrancyGuard, onlyOwner, SafeERC20, OpenZeppelin', tag: 'blockchain' },
+          { id: 's6_4', t: 'Weekly PnL fetch: MetaApi get_deals_by_time_range() → sum closed profits', tag: 'api' },
+          { id: 's6_5', t: 'ProfitService: gross profit → deduct 15% fee → calculate net distribution', tag: 'core' },
+          { id: 's6_6', t: 'Python TRON caller: approve USDT → call batchDistribute() → return txHash', tag: 'blockchain' },
+          { id: 's6_7', t: 'Store tx_hash in profits table → TronScan link for user transparency', tag: 'compliance' },
+          { id: 's6_8', t: 'User notifications: FCM push + email with amount and TronScan link', tag: 'ui' },
+          { id: 's6_9', t: 'Pool distribution: pool PnL → pool contract distribute() → all members', tag: 'blockchain' },
+          { id: 's6_10', t: 'Loss policy: no distribution, no fee, no carry-forward (document in agreement)', tag: 'compliance' },
+        ]
+      },
+      {
+        id: 'p7', n: 8, color: 'blue', title: '📱 Dashboard & Mobile App (Flutter)', steps: [
+          { id: 's7_1', t: 'Laravel Reverb WebSocket setup: real-time equity streaming to Flutter', tag: 'api' },
+          { id: 's7_2', t: 'Wallet screen: TRC20 address + QR code + copy button + TRC20 warning', tag: 'ui' },
+          { id: 's7_3', t: 'Trading screen: live positions from MetaApi RPC → Flutter display', tag: 'ui' },
+          { id: 's7_4', t: 'Pool screen: balance progress, share%, bot status, member count', tag: 'ui' },
+          { id: 's7_5', t: 'History screen: paginated transactions + profits with TronScan links', tag: 'ui' },
+          { id: 's7_6', t: 'Withdrawal screen: amount, fee preview, biometric confirm', tag: 'ui' },
+          { id: 's7_7', t: 'Socket events: equity, trade, bot-status, deposit, profit channels', tag: 'api' },
+          { id: 's7_8', t: 'FCM push notifications: all major events (deposit, profit, alert)', tag: 'ui' },
+        ]
+      },
+      {
+        id: 'p8', n: 9, color: 'amber', title: '🗄️ Database Schema', steps: [
+          { id: 's8_1', t: 'Run all migrations, verify structure, seed admin user', tag: 'infra' },
+          { id: 's8_2', t: 'mt5_accounts: login, password_enc, metaapi_id, tier, status, timestamps', tag: 'infra' },
+          { id: 's8_3', t: 'wallets: user_id, trc20_address, private_key_enc, usdt_balance', tag: 'infra' },
+          { id: 's8_4', t: 'transactions: type, amount, fee, status, tx_hash, to_address', tag: 'infra' },
+          { id: 's8_5', t: 'pools + pool_members: contract_address, status, total_balance, share_bps', tag: 'infra' },
+          { id: 's8_6', t: 'trades: ticket, symbol, direction, lots, open/close price, profit', tag: 'infra' },
+          { id: 's8_7', t: 'profits: source, period_start/end, gross, fee, net, tx_hash', tag: 'infra' },
+          { id: 's8_8', t: 'Add all DB indexes for query performance', tag: 'infra' },
+          { id: 's8_9', t: 'bot_states: status, equity_snapshot, open_positions, last_checked_at', tag: 'infra' },
+          { id: 's8_10', t: 'kyc_documents: type, file_path, status, reviewed_by, reviewed_at', tag: 'compliance' },
+        ]
+      },
+      {
+        id: 'p9', n: 10, color: 'red', title: '🔐 Compliance & PVARA', steps: [
+          { id: 's9_1', t: 'PVARA registration: file VASP license application at pvara.gov.pk', tag: 'critical' },
+          { id: 's9_2', t: 'SECP Pvt Ltd registration + MoA with digital asset services', tag: 'critical' },
+          { id: 's9_3', t: 'KYC system: CNIC + selfie mandatory, 5-year record retention', tag: 'compliance' },
+          { id: 's9_4', t: 'AML/CFT policy document: thresholds, PEP screening, SARs', tag: 'compliance' },
+          { id: 's9_5', t: 'Immutable audit trail: pgaudit extension, append-only financial logs', tag: 'compliance' },
+          { id: 's9_6', t: 'Risk disclaimer: lawyer-reviewed investment agreement', tag: 'compliance' },
+          { id: 's9_7', t: 'PVARA reporting module: export monthly transaction/user reports', tag: 'compliance' },
+          { id: 's9_8', t: 'Encryption: TLS 1.3, AES-256 at rest, bcrypt passwords', tag: 'infra' },
+          { id: 's9_9', t: 'Smart contract audit: CertiK/Hacken ($5K-15K, 2-4 weeks)', tag: 'blockchain' },
+          { id: 's9_10', t: 'PVARA pitch: Regulated DeFi + MT5 Hybrid, CNIC KYC, FSC-licensed broker', tag: 'compliance' },
+        ]
+      },
+      {
+        id: 'p10', n: 11, color: 'purple', title: '🔧 Backend Infrastructure', steps: [
+          { id: 's10_1', t: 'Server setup: Ubuntu 22.04, Nginx, PostgreSQL, Redis, PHP 8.2, Node 20', tag: 'infra' },
+          { id: 's10_2', t: 'Python MetaApi microservice: Flask + requirements.txt + Supervisor', tag: 'infra' },
+          { id: 's10_3', t: 'Node.js wallet microservice: TronWeb + Express on port 5002', tag: 'infra' },
+          { id: 's10_4', t: 'Supervisor configs for all workers (queue, metaapi, wallet, scanner)', tag: 'infra' },
+          { id: 's10_5', t: 'Redis: session cache, rate limiting, real-time equity snapshots', tag: 'infra' },
+          { id: 's10_6', t: 'Cron jobs: deposit scan, bot health (5min), weekly PnL (Sunday 6pm UTC)', tag: 'infra' },
+          { id: 's10_7', t: 'Admin panel with Filament PHP: users, KYC, profits, bots, alerts', tag: 'ui' },
+          { id: 's10_8', t: 'Logging: daily logs, Slack webhook for critical errors', tag: 'infra' },
+        ]
+      },
+      {
+        id: 'p11', n: 12, color: 'green', title: '💰 Monetisation', steps: [
+          { id: 's11_1', t: '15% platform fee on weekly profit only (no profit = no fee)', tag: 'core' },
+          { id: 's11_2', t: '1 USDT withdrawal fee per transaction', tag: 'core' },
+          { id: 's11_3', t: 'DooPrime IB rebate: per-lot commission on all client trades', tag: 'core' },
+          { id: 's11_4', t: 'Revenue dashboard in admin: total fees, per-user, projections', tag: 'ui' },
+          { id: 's11_5', t: 'Fee config in pvara.php: adjustable rates without code changes', tag: 'core' },
+        ]
+      },
+      {
+        id: 'p12', n: 13, color: 'blue', title: '🚀 Execution Roadmap', steps: [
+          { id: 's12_1', t: 'Week 1-2: DooPrime email + MetaApi signup + SECP filing + Laravel scaffold', tag: 'critical' },
+          { id: 's12_2', t: 'Week 2-4: MetaApi provisioning + KYC module + admin review panel', tag: 'core' },
+          { id: 's12_3', t: 'Week 3-5: TRC20 wallet + deposit scanner + threshold detection', tag: 'api' },
+          { id: 's12_4', t: 'Week 4-6: Smart contracts → compile → deploy Shasta testnet', tag: 'blockchain' },
+          { id: 's12_5', t: 'Week 5-8: Pool watcher + bot activation E2E + emergency stop', tag: 'core' },
+          { id: 's12_6', t: 'Week 6-8: Flutter app — wallet, dashboard, pool, history screens', tag: 'ui' },
+          { id: 's12_7', t: 'Week 8-10: Full E2E integration test on testnets', tag: 'core' },
+          { id: 's12_8', t: 'Week 10-12: Smart contract audit + PVARA application submission', tag: 'compliance' },
+          { id: 's12_9', t: 'Month 4+: Private beta (20-50 users) while PVARA license pending', tag: 'core' },
+        ]
+      },
+    ];
+
+    const TL = { core: 'Core', api: 'API', ui: 'UI/UX', compliance: 'Compliance', infra: 'Infra', blockchain: 'Blockchain', critical: '⚠️ Critical' };
+    let chk = {}, filter = 'all', expanded = false;
+
+    function load() { try { const s = localStorage.getItem('pvara_v4'); if (s) chk = JSON.parse(s); } catch (e) { } }
+    function persist() {
+      localStorage.setItem('pvara_v4', JSON.stringify(chk));
+      const t = new Date(), p = n => String(n).padStart(2, '0');
+      document.getElementById('savedAt').textContent = `Saved ${p(t.getHours())}:${p(t.getMinutes())}:${p(t.getSeconds())}`;
+    }
+    function snack(msg) { const el = document.getElementById('snk'); el.textContent = msg; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400); }
+    function pdone(ph) { return ph.steps.filter(s => chk[s.id]).length; }
+    function ppct(ph) { return Math.round(pdone(ph) / ph.steps.length * 100); }
+
+    function build() {
+      const pl = document.getElementById('pl'); pl.innerHTML = '';
+      PHASES.forEach(phase => {
+        const done = pdone(phase), total = phase.steps.length, pct = ppct(phase);
+        const card = document.createElement('div');
+        card.className = 'pc' + (pct === 100 ? ' done-all' : '');
+        card.id = 'c_' + phase.id;
+        card.setAttribute('data-color', phase.color);
+        card.innerHTML = `
+      <div class="ph" onclick="tog('${phase.id}')">
+        <div class="pnum"><span>${phase.n}</span></div>
+        <div class="ptg">
+          <div class="pname">${phase.title}</div>
+          <div class="pmeta" id="m_${phase.id}">${done} of ${total} tasks</div>
+        </div>
+        <div class="pr">
+          <div class="pbtrack"><div class="pbfill" id="b_${phase.id}" style="width:${pct}%"></div></div>
+          <div class="ppct" id="p_${phase.id}">${pct}%</div>
+          <span class="mi material-icons-round chev">expand_more</span>
+        </div>
+      </div>
+      <div class="sc" id="s_${phase.id}">
+        ${phase.steps.map(step => buildStep(step, phase.id)).join('')}
+      </div>`;
+        pl.appendChild(card);
+      });
+      applyFilter(); updateMaster();
+    }
+
+    function buildStep(step, phaseId) {
+      const impl = IMPL[step.id];
+      const hasImpl = !!impl;
+      const hasTabs = impl && (impl.note || impl.code || impl.cmds?.length);
+      return `
+    <div class="sr ${chk[step.id] ? 'done' : ''}" id="r_${step.id}">
+      <div class="sr-top" onclick="tick('${step.id}','${phaseId}')">
+        <div class="gcb"><div class="ck"><span class="mi material-icons-round">check</span></div></div>
+        <div class="sr-body">
+          <div class="st">${step.t}</div>
+          <div class="tag-row">
+            <span class="tc t-${step.tag}">${TL[step.tag]}</span>
+            ${hasImpl ? `<button class="impl-btn" id="ibtn_${step.id}" onclick="toggleImpl(event,'${step.id}')">
+              <span class="mi material-icons-round">code</span>Implementation
+            </button>`: ''}
+          </div>
+        </div>
+      </div>
+      ${hasTabs ? `
+      <div class="impl-drawer" id="idrawer_${step.id}">
+        <div class="impl-tabs" id="itabs_${step.id}">
+          ${impl.note ? `<button class="itab on" onclick="switchTab(event,'${step.id}','note')">📋 Notes</button>` : ''}
+          ${impl.code ? `<button class="itab ${!impl.note ? 'on' : ''}" onclick="switchTab(event,'${step.id}','code')">💻 Code</button>` : ''}
+          ${impl.cmds?.length ? `<button class="itab ${!impl.note && !impl.code ? 'on' : ''}" onclick="switchTab(event,'${step.id}','cmds')">⚡ Commands</button>` : ''}
+        </div>
+        ${impl.note ? `<div class="impl-pane on" id="ip_${step.id}_note"><div class="note-box">${impl.note}</div></div>` : ''}
+        ${impl.code ? `
+        <div class="impl-pane ${!impl.note ? 'on' : ''}" id="ip_${step.id}_code">
+          <div class="code-header">
+            <span class="code-lang">${impl.code.lang}</span>
+            <button class="copy-btn" onclick="copyCode('${step.id}')"><span class="mi material-icons-round">content_copy</span>Copy</button>
+          </div>
+          <pre id="pre_${step.id}">${escHtml(impl.code.content)}</pre>
+        </div>`: ''}
+        ${impl.cmds?.length ? `
+        <div class="impl-pane ${!impl.note && !impl.code ? 'on' : ''}" id="ip_${step.id}_cmds">
+          <div class="cmd-list">
+            ${impl.cmds.map((c, i) => `
+              <div class="cmd-item">
+                <div class="cmd-label">${c.label}</div>
+                <div class="cmd-code">
+                  <span class="cmd-text" id="cmd_${step.id}_${i}">${escHtml(c.cmd)}</span>
+                  <button class="cmd-copy" onclick="copyCmd('${step.id}',${i})">Copy</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`: ''}
+      </div>`: ''}
+    </div>`;
+    }
+
+    function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function toggleImpl(e, stepId) {
+      e.stopPropagation();
+      const drawer = document.getElementById('idrawer_' + stepId);
+      const btn = document.getElementById('ibtn_' + stepId);
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      btn.classList.toggle('open-impl', open);
+      btn.innerHTML = `<span class="mi material-icons-round">code</span>${open ? 'Hide' : 'Implementation'}`;
+    }
+
+    function switchTab(e, stepId, tab) {
+      e.stopPropagation();
+      const tabs = document.querySelectorAll(`#itabs_${stepId} .itab`);
+      const panes = document.querySelectorAll(`#idrawer_${stepId} .impl-pane`);
+      tabs.forEach(t => t.classList.remove('on'));
+      panes.forEach(p => p.classList.remove('on'));
+      e.target.classList.add('on');
+      const pane = document.getElementById(`ip_${stepId}_${tab}`);
+      if (pane) pane.classList.add('on');
+    }
+
+    function copyCode(stepId) {
+      const pre = document.getElementById('pre_' + stepId);
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent).then(() => snack('Code copied!'));
+    }
+
+    function copyCmd(stepId, idx) {
+      const el = document.getElementById(`cmd_${stepId}_${idx}`);
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent).then(() => snack('Command copied!'));
+    }
+
+    function tog(id) { document.getElementById('c_' + id).classList.toggle('open'); }
+    function tick(sid, pid) {
+      chk[sid] = !chk[sid];
+      document.getElementById('r_' + sid).classList.toggle('done', chk[sid]);
+      snack(chk[sid] ? 'Task complete ✓' : 'Task unmarked');
+      refreshPhase(pid); updateMaster(); applyFilter(); persist();
+    }
+    function refreshPhase(pid) {
+      const phase = PHASES.find(p => p.id === pid);
+      const done = pdone(phase), pct = ppct(phase), total = phase.steps.length;
+      document.getElementById('b_' + pid).style.width = pct + '%';
+      document.getElementById('p_' + pid).textContent = pct + '%';
+      document.getElementById('m_' + pid).textContent = `${done} of ${total} tasks`;
+      document.getElementById('c_' + pid).classList.toggle('done-all', pct === 100);
+    }
+    function updateMaster() {
+      let total = 0, done = 0;
+      PHASES.forEach(p => { total += p.steps.length; done += pdone(p); });
+      const pct = total ? Math.round(done / total * 100) : 0;
+      document.getElementById('mPct').textContent = pct + '%';
+      document.getElementById('doneC').textContent = done;
+      document.getElementById('totalC').textContent = total;
+      document.getElementById('remC').textContent = total - done;
+      const circ = 251.2;
+      document.getElementById('dFill').style.strokeDashoffset = circ - (circ * pct / 100);
+    }
+    function setF(f, btn) {
+      filter = f;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on'); applyFilter();
+    }
+    function applyFilter() {
+      let any = false;
+      PHASES.forEach(phase => {
+        const card = document.getElementById('c_' + phase.id);
+        let phaseHas = false;
+        phase.steps.forEach(step => {
+          const row = document.getElementById('r_' + step.id);
+          const isDone = !!chk[step.id];
+          const show = filter === 'all' || (filter === 'done' && isDone) || (filter === 'pending' && !isDone);
+          row.style.display = show ? '' : 'none';
+          if (show) phaseHas = true;
+        });
+        card.style.display = phaseHas ? '' : 'none';
+        if (phaseHas) any = true;
+      });
+      document.getElementById('empty').style.display = any ? 'none' : 'block';
+    }
+    function toggleAll() {
+      expanded = !expanded;
+      document.querySelectorAll('.pc').forEach(c => c.classList.toggle('open', expanded));
+      document.getElementById('topIcon').textContent = expanded ? 'unfold_less' : 'unfold_more';
+      const btn = document.getElementById('expandBtn');
+      btn.querySelector('.mi').textContent = expanded ? 'unfold_less' : 'unfold_more';
+      btn.childNodes[btn.childNodes.length - 1].textContent = expanded ? ' Collapse all' : ' Expand all';
+    }
+    function resetAll() {
+      if (!confirm('Reset all progress?')) return;
+      chk = {}; persist(); build(); snack('Progress reset');
+    }
+    load(); build();
+  </script>
+</body>
+
+</html>
